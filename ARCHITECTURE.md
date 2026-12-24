@@ -40,7 +40,9 @@ Genie is a real MCP client. It connects to the same server as Claude or Cursor, 
 
 **Voice uses the browser's own speech engine.** It needs no extra key or server. Spoken text goes through the same chat, so every rule still applies. Browsers without it, such as Firefox, do not show the button.
 
-**The evals grade against the raw dataset.** The scorer does not import our guardrails, so a bug there cannot hide itself. It also knows which sample requests the dataset cannot satisfy, where the right answer is an honest no.
+**The evals grade against the raw dataset.** The scorer does not import our guardrails, so a bug there cannot hide itself. It also knows which sample requests the dataset cannot satisfy, where the right answer is an honest no. The README tells what the first run got wrong and what changed.
+
+**Search explains itself.** An empty result says why (nothing like it in this city, over the limit, or the user's allergy) and offers real dishes that pass every rule. Left to itself, the model guessed a reason and invented dishes.
 
 **The MCP server is stateless.** Each request brings its token and gets a fresh server bound to that user. No tool takes a user id, so one user cannot act for another, and any serverless instance can answer.
 

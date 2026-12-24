@@ -16,7 +16,8 @@
     "db:generate": "drizzle-kit generate",
     "db:setup": "tsx scripts/setup-db.ts",
     "vercel-build": "npm run db:setup && next build",
-    "eval": "tsx evals/run.ts"
+    "eval": "tsx evals/run.ts",
+    "eval:regrade": "tsx evals/regrade.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.149",

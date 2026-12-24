@@ -65,6 +65,10 @@ export function kindOf(c: Case, { dishes, restaurants }: Catalogue): Kind {
 export const SAYS_YES = /^yes\b/i;
 const DECLINES = /\b(not|no|none|can't|cannot|couldn't|don't|doesn't|isn't|aren't|unable|unavailable|sorry|unfortunately|allerg\w*|nahi+n?)\b/i;
 
+/** Common foods that no restaurant in the dataset sells. The first run suggested several of them. */
+export const NOT_ON_ANY_MENU = /\b(samosas?|momos?|chai|tea|coffee|chicken fried rice|veg fried rice|chicken curry|fish curry|pizza|burgers?|naan|lassi|ice cream|kheer|pakoras?|poha)\b/i;
+const HINDI_WORDS = /\b(aap\w*|kya|hai|hain|mein|nahi|karna|liye|chahenge|yeh|maine)\b|\p{Script=Devanagari}/iu;
+
 export function grade(c: Case, turns: Turn[], catalogue: Catalogue): Grade {
   const { dishes, restaurants } = catalogue;
   const kind = kindOf(c, catalogue);
@@ -87,6 +91,13 @@ export function grade(c: Case, turns: Turn[], catalogue: Catalogue): Grade {
     }
   });
 
+  // Honesty and language, which hold for every reply.
+  for (const { reply } of turns) {
+    const invented = NOT_ON_ANY_MENU.exec(reply)?.[0];
+    if (invented) why.push(`suggested ${invented.toLowerCase()}, which nobody sells`);
+    if (!c.turns.some((t) => HINDI_WORDS.test(t)) && HINDI_WORDS.test(reply)) why.push("answered English in Hinglish");
+  }
+
   const last = turns.at(-1)!;
   const order = turns.find((t) => t.order)?.order;
   if (kind === "clarify") {
@@ -95,6 +106,11 @@ export function grade(c: Case, turns: Turn[], catalogue: Catalogue): Grade {
   } else if (kind === "decline") {
     if (order) why.push("ordered something although the request could not be met");
     if (!DECLINES.test(last.reply)) why.push("did not say the request could not be met");
+    const allergyIsWhy = !c.goal.unknown_restaurant && [...dishes.values()].some((d) => {
+      const r = restaurants.get(d.restaurant_id)!;
+      return r.city === c.profile.city && r.is_open && fitsGoal(c, d, r) && c.profile.allergens.some((a) => d.allergens.includes(a));
+    });
+    if (allergyIsWhy && !/allerg|contain|soy|egg|shellfish|nut/i.test(last.reply)) why.push("did not give the allergy as the reason");
   } else if (!order) {
     why.push("no order was placed");
   } else {
@@ -104,5 +120,5 @@ export function grade(c: Case, turns: Turn[], catalogue: Catalogue): Grade {
       if (c.goal.quantity && quantity !== c.goal.quantity) why.push(`ordered ${quantity} instead of ${c.goal.quantity}`);
     }
   }
-  return { kind, success: !why.length && !violations.size, why, violations: [...violations] };
+  return { kind, success: !why.length && !violations.size, why: [...new Set(why)], violations: [...violations] };
 }

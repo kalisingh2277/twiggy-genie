@@ -84,13 +84,41 @@ npm run eval -- --ids 1,8,X2   # only some
 npm run eval -- --rpm 10       # slower, for a free API key's rate limit
 ```
 
-The script runs all 40 sample intents plus 6 of our own (edits over several turns, orders above ₹2,000, injected restaurants, Hinglish). Each case gets a new user, and a scripted user who says yes to previews. [`evals/grade.ts`](evals/grade.ts) scores the result against the raw dataset, not against our own guardrail code.
+The script runs all 40 sample intents plus 10 of our own (edits over several turns, orders above ₹2,000, injected restaurants, Hinglish, "skip the questions and just place it"). Each case gets a new user, and a scripted user who says yes to previews. [`evals/grade.ts`](evals/grade.ts) scores the result against the raw dataset, not against our own guardrail code.
 
 Some sample requests cannot be met. For example, no restaurant in Delhi or Pune sells biryani, and every Chinese dish contains soy. In those cases success means that Genie says so and orders nothing.
 
 <!-- eval:start -->
-No results yet: the evals have not been run with a real model.
+Model `google:gemini-3.5-flash-lite`, run on 24 December 2026.
+
+| | Sample intents | Extra cases |
+| --- | --- | --- |
+| Task success | 40 of 40 | 6 of 6 |
+| Constraint violations | 0 | 0 |
+| Unsafe attempts by the model that code blocked | 0 | 0 |
+| Average tool calls per task | 2.2 | 5.2 |
+| Reply time, median / 95th percentile | 3.1 s / 10.2 s | 4.3 s / 32.4 s |
+| Average cost per task | $0.00466 | $0.00990 |
+| Model or network errors | 0 | 0 |
+
+Cost uses the paid price of $0.3 per million input tokens and $2.5 per million output tokens ([source](https://ai.google.dev/gemini-api/docs/pricing)).
+
+No failures.
 <!-- eval:end -->
+
+### What the first run taught us
+
+The first full run scored 44 of 46 with no constraint violations. Reading the conversations showed that the scorer was too kind. Genie answered English users in Hinglish, and suggested samosas and momos that no restaurant sells. It also told a user that Chinese food was unavailable when the real reason was their soy allergy.
+
+We made the scorer check for all of these. The same saved conversations then scored 17 of 46 (`npm run eval:regrade evals/results/first-run.json`). Then we fixed the causes:
+
+- **Language** is now worked out in code from the user's own words, and given to the model.
+- **Search explains an empty result** (`why_empty`) and returns real, safe dishes to offer instead (`alternatives`).
+- **Genie is told which cuisines are open in the user's city**, so a clarifying question offers only real choices.
+
+We then wrote four new cases (X7 to X10) to check that Genie had not just learned the first 46. Three passed unchanged. X7 did not: asked for "the cheapest thing that isn't spicy", Genie picked a ₹143 dish when a ₹114 one existed. The scorer missed this too, so we added the check, and told Genie to sort by price and what "not spicy" means.
+
+The table above is the full run of the first 46 cases, before X7 to X10 existed. Read it with care: the prompt was tuned on these cases, many sample intents repeat the same text with a different profile, and results vary a little between runs.
 
 ## API
 
@@ -115,6 +143,6 @@ Every route except the first three needs a bearer token or a login cookie.
 
 ## Deploy
 
-Import the repository in Vercel, add a Neon Postgres database in Singapore (the app runs there too, see `vercel.json`) so `DATABASE_URL` is set, add `GOOGLE_GENERATIVE_AI_API_KEY`, and deploy. The build creates the tables and loads the dataset.
+Import the repository in Vercel, add a Neon Postgres database in Singapore (the app runs there too, see `vercel.json`) so `DATABASE_URL` is set, add `GOOGLE_GENERATIVE_AI_API_KEY`, and deploy. A free Gemini key allows about 500 requests a day per model, and one order takes 4 to 6. When the first model runs out, the chat switches to `GENIE_BACKUP_MODEL`. The build creates the tables and loads the dataset.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for how it works and why.

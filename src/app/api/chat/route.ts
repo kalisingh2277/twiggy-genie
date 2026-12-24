@@ -2,7 +2,7 @@ import { convertToModelMessages, createUIMessageStreamResponse, safeValidateUIMe
 import { rateLimit } from "@/core/auth";
 import { AppError } from "@/core/errors";
 import { prepareTurn } from "@/genie/agent";
-import { genieModel } from "@/genie/model";
+import { chatModel } from "@/genie/model";
 import { userRoute } from "@/server/http";
 
 export const maxDuration = 120;
@@ -12,7 +12,7 @@ const MAX_BODY = 1_000_000;
 
 export const POST = userRoute(async ({ request, db, user }) => {
   await rateLimit(db, `chat:${user.id}`, 20, 60);
-  const model = genieModel();
+  const model = chatModel();
   if (!model) throw new AppError("NOT_CONFIGURED", "Genie has no language model key yet. The rest of Twiggy still works.");
 
   const text = await request.text();

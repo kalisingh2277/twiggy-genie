@@ -52,7 +52,7 @@ export const tools = {
     title: "Search restaurants and dishes",
     description:
       "Find dishes the user can order now, grouped by restaurant. Their city, diet, allergens and budget are applied automatically. " +
-      "If nothing is found, left_out says why matching dishes were dropped.",
+      "If nothing is found, why_empty gives the reason and alternatives lists real dishes to offer instead.",
     input: searchInput,
     output: z.object({
       restaurants: z.array(restaurant.extend({ matching_dishes: z.number(), dishes: z.array(dish) })),
@@ -61,6 +61,9 @@ export const tools = {
       left_out: z.object({
         allergen: z.number(), diet: z.number(), closed: z.number(), over_price: z.number(), too_slow: z.number(), spice_or_rating: z.number(),
       }),
+      why_empty: z.string().nullable().describe("The true reason nothing was found. Give the user this reason."),
+      alternatives: z.array(z.object({ id: z.string(), name: z.string(), price: z.number(), restaurant: z.string(), eta_minutes: z.number() }))
+        .describe("When nothing was found: real dishes this user can order instead."),
       warnings: z.array(z.string()),
     }),
     effect: "read",

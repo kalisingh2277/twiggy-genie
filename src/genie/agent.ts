@@ -3,11 +3,12 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { dynamicTool, isStepCount, jsonSchema, type JSONSchema7, type ModelMessage, type ToolSet } from "ai";
 import type { User } from "@/core/auth";
 import { viewCart } from "@/core/cart";
+import { cuisinesIn } from "@/core/catalogue";
 import { pastFavourites } from "@/core/orders";
 import type { Db } from "@/db/client";
 import { createMcpServer } from "@/mcp/server";
 import type { ToolName } from "@/mcp/tools";
-import { avoidedInChat, isClearYes } from "./consent";
+import { avoidedInChat, isClearYes, replyLanguage } from "./consent";
 import { instructions } from "./prompt";
 
 export const MAX_STEPS = 12;
@@ -91,13 +92,15 @@ async function connectTools(db: Db, user: User, rules: ReturnType<typeof createT
 
 /** Everything one turn needs. The chat route streams it, and the evals run it to the end. */
 export async function prepareTurn(db: Db, user: User, messages: ModelMessage[]) {
-  const [tools, cart, favourites] = await Promise.all([
-    connectTools(db, user, createTurnRules(userTextsOf(messages))),
+  const userTexts = userTextsOf(messages);
+  const [tools, cart, favourites, cuisines] = await Promise.all([
+    connectTools(db, user, createTurnRules(userTexts)),
     viewCart(db, user),
     pastFavourites(db, user),
+    cuisinesIn(db, user.profile.city),
   ]);
   return {
-    instructions: instructions({ user, cart, favourites, now: new Date() }),
+    instructions: instructions({ user, cart, favourites, cuisines, language: replyLanguage(userTexts), now: new Date() }),
     messages,
     tools,
     stopWhen: isStepCount(MAX_STEPS),

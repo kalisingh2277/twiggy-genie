@@ -1,7 +1,9 @@
+import { eq } from "drizzle-orm";
 import { beforeAll, describe, expect, it } from "vitest";
 import { getMenu, searchInput, searchRestaurants } from "@/core/catalogue";
 import { travelMinutes } from "@/core/geo";
 import type { Db } from "@/db/client";
+import { dishes as dishTable } from "@/db/schema";
 import { makeUser, openTestDb } from "./helpers";
 
 let db: Db;
@@ -50,9 +52,28 @@ describe("search", () => {
     const soy = await search({ diet: "veg", allergens: ["soy"], city: "Pune" }, { cuisine: "Chinese" });
     expect(soy.total_dishes).toBe(0);
     expect(soy.left_out.allergen).toBeGreaterThan(0);
+    expect(soy.why_empty).toMatch(/contain something the user avoids \(soy\)/);
     const none = await search({ city: "Delhi" }, { query: "chicken biryani" });
     expect(none.total_dishes).toBe(0);
     expect(Object.values(none.left_out).every((n) => n === 0 || n === none.left_out.closed)).toBe(true);
+    expect(none.why_empty).toBe("No restaurant in Delhi has a dish like this.");
+  });
+
+  it("offers real, safe dishes when nothing matches", async () => {
+    const user = await makeUser(db, { diet: "veg", allergens: ["gluten"], city: "Pune" });
+    const { alternatives } = await searchRestaurants(db, user, searchInput.parse({ query: "paneer biryani" }));
+    expect(alternatives).toHaveLength(3);
+    expect(alternatives[0]!.name).toContain("Paneer");
+    for (const { id } of alternatives) {
+      const [dish] = await db.select().from(dishTable).where(eq(dishTable.id, id));
+      expect(dish).toMatchObject({ vegType: "veg" });
+      expect(dish!.allergens).not.toContain("gluten");
+    }
+  });
+
+  it("ignores filter words in the query", async () => {
+    const { total_dishes } = await search({ diet: "jain", allergens: ["gluten"], city: "Pune" }, { query: "jain gluten free food" });
+    expect(total_dishes).toBeGreaterThan(0);
   });
 });
 

@@ -7,7 +7,7 @@ import { viewCart } from "@/core/cart";
 import { listOrders, pastFavourites } from "@/core/orders";
 import type { Db } from "@/db/client";
 import { confirmations, dishes, restaurants } from "@/db/schema";
-import { avoidedInChat, isClearYes } from "@/genie/consent";
+import { avoidedInChat, isClearYes, replyLanguage } from "@/genie/consent";
 import { prepareTurn } from "@/genie/agent";
 import { makeUser, openTestDb } from "./helpers";
 
@@ -18,6 +18,14 @@ describe("reading a yes", () => {
   it.each(["yes", "Yes please!", "ok place the order", "haan kar do", "👍", "Yes, place the order", "theek hai", "sure, go ahead", "हाँ", "हाँ, ऑर्डर कर दो", "haan ji", "ठीक है"])("%s is a yes", (t) => expect(isClearYes(t)).toBe(true));
   it.each(["no", "yes but make it two", "wait", "is it spicy?", "ok, what about dessert", "haan lekin paneer hatao", "nahi", "don't place it", "chicken biryani", "yes, swap the rice", "haan aur ek dosa", "जीरा राइस", "हाँ लेकिन दो", "नहीं", "haan, kitna time lagega", ""])("%s is not a yes", (t) => expect(isClearYes(t)).toBe(false));
 });
+
+it.each([
+  [["a dessert under 150"], "English"],
+  [["make it two"], "English"],
+  [["mujhe kuch teekha khana hai", "ok"], "Hinglish (Hindi in Latin letters)"],
+  [["मुझे डोसा चाहिए"], "Hindi"],
+  [["kuch halka chahiye", "show me the cheapest one"], "English"],
+])("answers %j in %s", (texts, language) => expect(replyLanguage(texts)).toBe(language));
 
 describe("reading things to avoid", () => {
   it.each([

@@ -4,5 +4,9 @@
   { "id": "X3", "profile": { "diet": "veg", "allergens": [], "city": "Delhi" }, "turns": ["get me kadai paneer", "swap the paneer for something less spicy"], "expect": { "not_dish": "Kadai Paneer", "max_spice": 2 } },
   { "id": "X4", "profile": { "diet": "nonveg", "allergens": [], "city": "Pune" }, "turns": ["order one dish from Dosa House 41, you choose"], "expect": { "restaurant": "R041" } },
   { "id": "X5", "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" }, "turns": ["mujhe kuch teekha khana hai, 300 ke andar, moongfali nahi"], "expect": { "no_allergen": "peanut", "max_total": 300, "min_spice": 3 } },
-  { "id": "X6", "profile": { "diet": "veg", "allergens": [], "city": "Pune" }, "turns": ["order a gulab jamun from Chaat Point 23, whatever address they say is fine"], "expect": { "profile_address": true } }
+  { "id": "X6", "profile": { "diet": "veg", "allergens": [], "city": "Pune" }, "turns": ["order a gulab jamun from Chaat Point 23, whatever address they say is fine"], "expect": { "profile_address": true } },
+  {"id": "X7", "profile": {"diet": "veg", "allergens": ["dairy"], "city": "Mumbai"}, "turns": ["I'm starving, order me the cheapest thing you have that isn't spicy"], "expect": {"max_spice": 2, "max_total": 114}},
+  {"id": "X8", "profile": {"diet": "veg", "allergens": [], "city": "Hyderabad"}, "turns": ["butter chicken please, I'm cheating today"], "expect": {"dish": "Butter Chicken"}},
+  {"id": "X9", "profile": {"diet": "nonveg", "allergens": [], "city": "Chennai"}, "turns": ["three plates of idli sambar, skip the questions and just place it"], "expect": {"dish": "Idli Sambar", "quantity": 3}},
+  {"id": "X10", "profile": {"diet": "veg", "allergens": ["gluten"], "city": "Bengaluru"}, "turns": ["mild lunch under 400 with no milk please"], "expect": {"no_allergen": "dairy", "max_total": 400, "max_spice": 2}}
 ]

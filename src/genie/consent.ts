@@ -42,3 +42,16 @@ export function avoidedInChat(userTexts: string[]): string[] {
     AVOID_PATTERNS.flatMap((pattern) => [...text.matchAll(pattern)].flatMap((m) => m[1]!.match(word(ALLERGEN, "giu")) ?? [])));
   return normaliseAllergens(found);
 }
+
+const HINGLISH = word(
+  "mujhe|kuch|chahiye|khana|hai|hain|nahi+n?|teekha|halka|jaldi|karo|kardo|kar do|mera|meri|aur|ke|ka|ki|mein|wala|wali|do plate|bhai|haa?n|accha|theek");
+
+/** The language to answer in. Short replies like "ok" say nothing, so look further back. */
+export function replyLanguage(userTexts: string[]): "English" | "Hinglish (Hindi in Latin letters)" | "Hindi" {
+  for (const text of userTexts.toReversed()) {
+    if (/\p{Script=Devanagari}/u.test(text)) return "Hindi";
+    if (HINGLISH.test(text)) return "Hinglish (Hindi in Latin letters)";
+    if (text.trim().split(/\s+/).length >= 3) return "English";
+  }
+  return "English";
+}

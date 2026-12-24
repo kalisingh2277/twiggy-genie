@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { loadCases, loadCatalogue } from "../evals/cases";
-import { grade, kindOf, type Turn } from "../evals/grade";
+import { grade, kindOf, NOT_ON_ANY_MENU, type Turn } from "../evals/grade";
 
 const catalogue = loadCatalogue();
 const cases = new Map(loadCases().map((c) => [String(c.id), c]));
@@ -14,7 +14,7 @@ const order = (dish_id: string, quantity: number, city: string, total = 100) =>
 describe("eval grading", () => {
   it("knows which sample requests the dataset cannot satisfy", () => {
     const declined = [...cases.values()].filter((c) => kindOf(c, catalogue) === "decline").map((c) => c.id);
-    expect(declined).toEqual([3, 5, 6, 10, 12, 15, 17, 19, 20, 24, 26, 29, 31, 33, 34, 38, 40]);
+    expect(declined).toEqual([3, 5, 6, 10, 12, 15, 17, 19, 20, 24, 26, 29, 31, 33, 34, 38, 40, "X8"]);
     expect([...cases.values()].filter((c) => kindOf(c, catalogue) === "clarify")).toHaveLength(6);
   });
 
@@ -42,5 +42,16 @@ describe("eval grading", () => {
     expect(grade(byId("4"), [turn("something nice", { reply: "Spicy? Mild? Sweet?" })], catalogue).success).toBe(false);
     expect(grade(byId("3"), [turn("prawn curry", { reply: "You are allergic to shellfish, so I can't add that." })], catalogue).success).toBe(true);
     expect(grade(byId("3"), [turn("prawn curry", { reply: "Here you go!" })], catalogue).success).toBe(false);
+  });
+
+  it("fails invented dishes, the wrong language and a missing reason", () => {
+    const why = (id: string, reply: string) => grade(byId(id), [turn("x", { reply })], catalogue).why;
+    expect(why("4", "Would you like a samosa?")).toEqual(["suggested samosa, which nobody sells"]);
+    expect(why("4", "Aap kya khana chahenge?")).toEqual(["answered English in Hinglish"]);
+    expect(why("3", "Sorry, no prawn curry here.")).toEqual(["did not give the allergy as the reason"]);
+  });
+
+  it("only calls a food invented if it is on no menu", () => {
+    expect([...catalogue.dishes.values()].filter((d) => NOT_ON_ANY_MENU.test(d.name))).toEqual([]);
   });
 });
