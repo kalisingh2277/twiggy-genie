@@ -115,6 +115,6 @@ Every route except the first three needs a bearer token or a login cookie.
 
 ## Deploy
 
-Import the repository in Vercel, add a Neon Postgres database so `DATABASE_URL` is set, add `GOOGLE_GENERATIVE_AI_API_KEY`, and deploy. The build creates the tables and loads the dataset.
+Import the repository in Vercel, add a Neon Postgres database in Singapore (the app runs there too, see `vercel.json`) so `DATABASE_URL` is set, add `GOOGLE_GENERATIVE_AI_API_KEY`, and deploy. The build creates the tables and loads the dataset.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for how it works and why.
