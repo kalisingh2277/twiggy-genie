@@ -5,5 +5,5 @@ import { currentUser } from "@/server/http";
 export default async function ProfilePage() {
   const user = await currentUser();
   if (!user) redirect("/login");
-  return <AccountForm profile={user.profile} />;
+  return <div className="px-4 py-10"><AccountForm profile={user.profile} /></div>;
 }

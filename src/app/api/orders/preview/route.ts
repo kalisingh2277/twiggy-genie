@@ -1,4 +1,6 @@
-import { previewOrder } from "@/core/orders";
-import { userRoute } from "@/server/http";
+import { previewOrder, previewOrderInput } from "@/core/orders";
+import { parse, userRoute } from "@/server/http";
 
-export const POST = userRoute(async ({ db, user }) => previewOrder(db, user));
+/** The body is optional: { "max_total": 300 } sets a spending limit. */
+export const POST = userRoute(async ({ request, db, user }) =>
+  previewOrder(db, user, parse(previewOrderInput, await request.json().catch(() => ({})))));

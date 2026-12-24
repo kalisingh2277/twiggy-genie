@@ -61,7 +61,8 @@ function toResponse(error: unknown) {
 export function publicRoute<P = object>(handler: Handler<P, object>) {
   return async (request: Request, context: Context<P>) => {
     try {
-      return Response.json(await handler({ request, db: await getDb(), params: await context.params }));
+      const result = await handler({ request, db: await getDb(), params: await context.params });
+      return result instanceof Response ? result : Response.json(result); // streams come back as a Response
     } catch (error) {
       return toResponse(error);
     }

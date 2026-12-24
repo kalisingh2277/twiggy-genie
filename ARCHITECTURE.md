@@ -1,12 +1,14 @@
 # Architecture
 
-One Next.js app. All business rules live in `src/core`, which knows nothing about HTTP. Routes only parse input and call it, and the MCP server will call the same functions.
+One Next.js app. All business rules live in `src/core`, which knows nothing about HTTP or AI. Everything else is a thin way in.
 
 ```
-Browser ── /api/* ──┐
-                    ├── src/core ── Postgres
-MCP client ─ /mcp ──┘   (planned)
+Browser ───── /api/* ───────────────┐
+Browser ───── /api/chat ── Genie ─┐ ├── src/core ── Postgres
+Claude, Cursor ── /mcp ───────────┴─ MCP server ─┘
 ```
+
+Genie is a real MCP client. It connects to the same server as Claude or Cursor, in memory, so it has no private shortcuts.
 
 | File | Responsibility |
 | --- | --- |
@@ -16,12 +18,24 @@ MCP client ─ /mcp ──┘   (planned)
 | `core/orders.ts` | Preview, confirmation, placing, tracking, cancelling |
 | `core/lifecycle.ts` | Order simulator |
 | `core/auth.ts`, `core/users.ts` | Passwords, tokens, rate limits, profiles |
+| `mcp/tools.ts`, `mcp/server.ts` | The tools and their schemas, and a server bound to one user |
+| `genie/agent.ts` | One chat turn: MCP connection, and rules that need the conversation |
+| `genie/consent.ts` | Decides in code what counts as a yes, and picks up "no peanuts" from chat |
+| `genie/prompt.ts` | Genie's instructions, including when to ask and when to act |
 
 ## Decisions
 
 **The confirmation id lives in code.** `previewOrder` stores a random id with a fingerprint of the dishes, quantities, prices and address. `placeOrder` accepts it only if it belongs to this user, is unused, is under 10 minutes old, and the cart still matches the fingerprint. A model can be talked out of a prompt rule. It cannot invent a database row. The check and the order happen in one transaction with the row locked, and `orders.confirmation_id` is unique, so one yes makes at most one order.
 
 **Above ₹2,000, one yes is not enough.** The first attempt to place uses up the id, places nothing, and returns a second id. Limit: an outside MCP client could call twice without asking its user. The server can force two steps but cannot see the human.
+
+**Genie closes that gap in code.** In our own chat we can see the user's words. `place_order` runs only if their latest message is a clear yes and the preview came from an earlier turn. "Yes, but make it two" is a change, not a yes. If the check is unsure it refuses, and the cost is one more question.
+
+**Ask or act.** Genie acts if the message holds anything to search for, and asks one question if it holds nothing ("something nice") or refers to nothing ("make it two" with an empty cart). The live cart is part of its instructions, so it can tell. This is a judgement about language, so it lives in the prompt. A wrong guess is cheap, because nothing is ordered without a yes.
+
+**Allergies said in chat are enforced too.** "No peanuts" is read by code and added to every later search and add, even if the model forgets.
+
+**The MCP server is stateless.** Each request brings its token and gets a fresh server bound to that user. No tool takes a user id, so one user cannot act for another, and any serverless instance can answer.
 
 **Guardrails run at add, preview and place.** The profile, prices or opening status may change in between, so checking once is not enough.
 

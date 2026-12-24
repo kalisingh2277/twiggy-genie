@@ -13,12 +13,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const user = await currentUser();
   return (
     <html lang="en">
-      <body className="min-h-dvh antialiased">
+      <body className="flex min-h-dvh flex-col antialiased">
         <header className="border-b border-line bg-white">
-          <nav className="mx-auto flex max-w-5xl items-center gap-5 px-4 py-3">
+          <nav className="mx-auto flex max-w-6xl items-center gap-5 px-4 py-3">
             <Link href="/" className="mr-auto text-lg font-semibold text-brand">Twiggy Genie</Link>
             {user ? (
               <>
+                <Link href="/connect" className="hover:text-brand">Connect</Link>
                 <Link href="/profile" className="hover:text-brand">Profile</Link>
                 <LogoutButton />
               </>
@@ -30,7 +31,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             )}
           </nav>
         </header>
-        <main className="mx-auto max-w-5xl px-4 py-10">{children}</main>
+        <main className="flex-1">{children}</main>
       </body>
     </html>
   );

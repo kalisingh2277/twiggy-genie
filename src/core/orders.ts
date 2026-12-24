@@ -38,9 +38,17 @@ async function createConfirmation(db: Db, user: User, cart: LoadedCart, step: 1 
   return { confirmation_id: row.id, expires_at: row.expiresAt.toISOString() };
 }
 
-export async function previewOrder(db: Db, user: User) {
+export const previewOrderInput = z.object({
+  max_total: z.number().positive().optional()
+    .describe("Spending limit in rupees, if the user gave one for this order ('under 300' is 300). The preview is refused if the total is higher."),
+});
+
+export async function previewOrder(db: Db, user: User, { max_total }: z.output<typeof previewOrderInput> = {}) {
   const cart = await loadCart(db, user);
   assertOrderable(cart);
+  if (max_total && cart.total > max_total) {
+    throw new AppError("OVER_LIMIT", `No preview made. The total of ₹${cart.total} is over the user's limit of ₹${max_total}. Offer something cheaper or ask them to raise it.`);
+  }
   return {
     ...(await createConfirmation(db, user, cart, 1)),
     ...cartView(cart, user),
@@ -162,4 +170,21 @@ export async function listOrders(db: Db, user: User, limit = 20) {
   const result = [];
   for (const { id } of rows) result.push(await trackOrder(db, user, id));
   return result;
+}
+
+/** What this user orders most, for "the usual". */
+export async function pastFavourites(db: Db, user: User, limit = 3) {
+  const rows = await db.select({ items: orders.items, status: orders.status, restaurant: restaurants.name })
+    .from(orders).innerJoin(restaurants, eq(restaurants.id, orders.restaurantId))
+    .where(eq(orders.userId, user.id)).orderBy(desc(orders.placedAt)).limit(30);
+  const counts = new Map<string, { dish_id: string; name: string; restaurant: string; times: number }>();
+  for (const { items, status, restaurant } of rows) {
+    if (status === "CANCELLED") continue;
+    for (const { dish_id, name } of items) {
+      const entry = counts.get(dish_id) ?? { dish_id, name, restaurant, times: 0 };
+      entry.times++;
+      counts.set(dish_id, entry);
+    }
+  }
+  return [...counts.values()].sort((a, b) => b.times - a.times).slice(0, limit); // ties keep the newest first
 }
