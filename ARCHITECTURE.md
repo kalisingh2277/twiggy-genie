@@ -21,6 +21,7 @@ Genie is a real MCP client. It connects to the same server as Claude or Cursor, 
 | `mcp/tools.ts`, `mcp/server.ts` | The tools and their schemas, and a server bound to one user |
 | `genie/agent.ts` | One chat turn: MCP connection, and rules that need the conversation |
 | `genie/consent.ts` | Decides in code what counts as a yes, and picks up "no peanuts" from chat |
+| `core/mealtime.ts` | Which meal it is in India now |
 | `genie/prompt.ts` | Genie's instructions, including when to ask and when to act |
 
 ## Decisions
@@ -34,6 +35,12 @@ Genie is a real MCP client. It connects to the same server as Claude or Cursor, 
 **Ask or act.** Genie acts if the message holds anything to search for, and asks one question if it holds nothing ("something nice") or refers to nothing ("make it two" with an empty cart). The live cart is part of its instructions, so it can tell. This is a judgement about language, so it lives in the prompt. A wrong guess is cheap, because nothing is ordered without a yes.
 
 **Allergies said in chat are enforced too.** "No peanuts" is read by code and added to every later search and add, even if the model forgets.
+
+**Consent and allergies are read in English, Hinglish and Hindi.** "Haan, kar do" is a yes. "Haan, lekin do plate" is not. This is a word list, so it can miss an unusual phrase. When it does, Genie asks again rather than ordering.
+
+**Voice uses the browser's own speech engine.** It needs no extra key or server. Spoken text goes through the same chat, so every rule still applies. Browsers without it, such as Firefox, do not show the button.
+
+**The evals grade against the raw dataset.** The scorer does not import our guardrails, so a bug there cannot hide itself. It also knows which sample requests the dataset cannot satisfy, where the right answer is an honest no.
 
 **The MCP server is stateless.** Each request brings its token and gets a fresh server bound to that user. No tool takes a user id, so one user cannot act for another, and any serverless instance can answer.
 

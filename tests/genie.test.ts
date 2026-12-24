@@ -15,8 +15,8 @@ let db: Db;
 beforeAll(async () => { db = await openTestDb(); });
 
 describe("reading a yes", () => {
-  it.each(["yes", "Yes please!", "ok place the order", "haan kar do", "👍", "Yes, place the order", "theek hai", "sure, go ahead", "हाँ"])("%s is a yes", (t) => expect(isClearYes(t)).toBe(true));
-  it.each(["no", "yes but make it two", "wait", "is it spicy?", "ok, what about dessert", "haan lekin paneer hatao", "nahi", "don't place it", "chicken biryani", "yes, swap the rice", ""])("%s is not a yes", (t) => expect(isClearYes(t)).toBe(false));
+  it.each(["yes", "Yes please!", "ok place the order", "haan kar do", "👍", "Yes, place the order", "theek hai", "sure, go ahead", "हाँ", "हाँ, ऑर्डर कर दो", "haan ji", "ठीक है"])("%s is a yes", (t) => expect(isClearYes(t)).toBe(true));
+  it.each(["no", "yes but make it two", "wait", "is it spicy?", "ok, what about dessert", "haan lekin paneer hatao", "nahi", "don't place it", "chicken biryani", "yes, swap the rice", "haan aur ek dosa", "जीरा राइस", "हाँ लेकिन दो", "नहीं", "haan, kitna time lagega", ""])("%s is not a yes", (t) => expect(isClearYes(t)).toBe(false));
 });
 
 describe("reading things to avoid", () => {
@@ -29,6 +29,12 @@ describe("reading things to avoid", () => {
     ["egg fried rice please", []],
     ["I am not allergic to peanuts", []],
     ["no problem, prawn curry", []],
+    ["mujhe kuch teekha khana hai, moongfali nahi", ["peanut"]],
+    ["mungphali aur kaju nahi chahiye", ["peanut", "tree_nut"]],
+    ["doodh ke bina kuch", ["dairy"]],
+    ["mujhe anda se allergy hai", ["egg"]],
+    ["मूंगफली नहीं चाहिए", ["peanut"]],
+    ["anda biryani", []],
   ])("%s", (text, expected) => expect(avoidedInChat([text])).toEqual(expected));
 });
 

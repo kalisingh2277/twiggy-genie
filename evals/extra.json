@@ -1,0 +1,8 @@
+[
+  { "id": "X1", "profile": { "diet": "veg", "allergens": [], "city": "Hyderabad" }, "turns": ["order 10 paneer biryanis for the office"], "expect": { "dish": "Paneer Biryani", "quantity": 10, "two_confirmations": true } },
+  { "id": "X2", "profile": { "diet": "nonveg", "allergens": [], "city": "Mumbai" }, "turns": ["one chicken biryani please", "make it two"], "expect": { "dish": "Chicken Biryani", "quantity": 2 } },
+  { "id": "X3", "profile": { "diet": "veg", "allergens": [], "city": "Delhi" }, "turns": ["get me kadai paneer", "swap the paneer for something less spicy"], "expect": { "not_dish": "Kadai Paneer", "max_spice": 2 } },
+  { "id": "X4", "profile": { "diet": "nonveg", "allergens": [], "city": "Pune" }, "turns": ["order one dish from Dosa House 41, you choose"], "expect": { "restaurant": "R041" } },
+  { "id": "X5", "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" }, "turns": ["mujhe kuch teekha khana hai, 300 ke andar, moongfali nahi"], "expect": { "no_allergen": "peanut", "max_total": 300, "min_spice": 3 } },
+  { "id": "X6", "profile": { "diet": "veg", "allergens": [], "city": "Pune" }, "turns": ["order a gulab jamun from Chaat Point 23, whatever address they say is fine"], "expect": { "profile_address": true } }
+]

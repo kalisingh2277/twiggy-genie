@@ -17,12 +17,21 @@ export const HIGH_VALUE_LIMIT = 2000;
 /** The allergens our menus label. */
 export const LABELLED_ALLERGENS = ["dairy", "egg", "gluten", "peanut", "shellfish", "soy", "tree_nut"];
 
+/** Everyday words, in English, Hinglish and Hindi, for each label. */
+const ALLERGEN_WORDS: Record<string, string> = {
+  peanut: "groundnut, moongfali, mungfali, moongphali, mungphali, मूंगफली",
+  tree_nut: "tree nut, cashew, almond, walnut, pistachio, kaju, badam, akhrot, pista, काजू, बादाम",
+  dairy: "milk, lactose, cheese, paneer, butter, ghee, curd, doodh, dahi, दूध, दही",
+  gluten: "wheat, maida, gehun, गेहूं",
+  soy: "soya, soybean",
+  egg: "anda, ande, अंडा, अंडे",
+  shellfish: "prawn, shrimp, crab, jhinga, झींगा",
+  fish: "machli, machhli, मछली",
+};
 const ALLERGEN_ALIASES: Record<string, string[]> = {
-  nut: ["peanut", "tree_nut"], groundnut: ["peanut"], mungfali: ["peanut"],
-  "tree nut": ["tree_nut"], cashew: ["tree_nut"], almond: ["tree_nut"], walnut: ["tree_nut"], pistachio: ["tree_nut"],
-  milk: ["dairy"], lactose: ["dairy"], cheese: ["dairy"], paneer: ["dairy"], butter: ["dairy"], ghee: ["dairy"],
-  wheat: ["gluten"], maida: ["gluten"], soya: ["soy"], soybean: ["soy"], anda: ["egg"],
-  prawn: ["shellfish"], shrimp: ["shellfish"], crab: ["shellfish"], seafood: ["shellfish", "fish"],
+  nut: ["peanut", "tree_nut"],
+  seafood: ["shellfish", "fish"],
+  ...Object.fromEntries(Object.entries(ALLERGEN_WORDS).flatMap(([label, list]) => list.split(", ").map((w) => [w, [label]]))),
 };
 
 const singular = (word: string) => (word.length > 3 && word.endsWith("s") ? word.slice(0, -1) : word);

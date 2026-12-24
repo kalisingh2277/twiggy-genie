@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Chat } from "@/components/chat";
 import { viewCart } from "@/core/cart";
+import { mealIdea } from "@/core/mealtime";
 import { pastFavourites } from "@/core/orders";
 import { getDb } from "@/db/client";
 import { currentUser } from "@/server/http";
@@ -23,5 +24,5 @@ export default async function Home() {
   const db = await getDb();
   const [cart, favourites] = await Promise.all([viewCart(db, user), pastFavourites(db, user, 1)]);
   const { diet, allergens, city } = user.profile;
-  return <Chat name={user.name} profile={{ diet, allergens, city }} initialCart={cart} usual={favourites[0]} />;
+  return <Chat name={user.name} profile={{ diet, allergens, city }} initialCart={cart} usual={favourites[0]} idea={mealIdea(new Date())} />;
 }

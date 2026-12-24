@@ -2,7 +2,15 @@
 
 Order food in plain words, from Twiggy's own chat or any AI assistant that speaks MCP. The safety rules (allergens, diet, confirmation, spending) are enforced in code, so no prompt or menu text can switch them off.
 
-**Status:** the backend, MCP server and Genie chat are done. Evals with a real model come next.
+## What it does
+
+- Understands requests such as "something spicy under ₹300 in 30 minutes, no peanuts", in English, Hinglish or Hindi.
+- Never adds a dish that breaks the user's diet or contains their allergens, and never orders without a yes. Orders above ₹2,000 need two.
+- Handles changes: "make it two", "swap the paneer for something less spicy".
+- Shows each tool call as it happens, a live cart, and order status that updates by itself.
+- Remembers what you usually order, and suggests food that suits the time of day.
+- Listens and talks back, in browsers with speech support such as Chrome.
+- Offers the same tools to Claude, Cursor and any other MCP client.
 
 ## Run it locally
 
@@ -67,6 +75,22 @@ npx @modelcontextprotocol/inspector --cli http://localhost:3000/mcp --transport 
 | `place_order` | Needs that `confirmation_id`. Above ₹2,000 it asks for a second one |
 | `track_order` | Status and history |
 | `cancel_order` | Works until cooking starts |
+
+## Evals
+
+```bash
+npm run eval                   # all cases, then updates the table below
+npm run eval -- --ids 1,8,X2   # only some
+npm run eval -- --rpm 10       # slower, for a free API key's rate limit
+```
+
+The script runs all 40 sample intents plus 6 of our own (edits over several turns, orders above ₹2,000, injected restaurants, Hinglish). Each case gets a new user, and a scripted user who says yes to previews. [`evals/grade.ts`](evals/grade.ts) scores the result against the raw dataset, not against our own guardrail code.
+
+Some sample requests cannot be met. For example, no restaurant in Delhi or Pune sells biryani, and every Chinese dish contains soy. In those cases success means that Genie says so and orders nothing.
+
+<!-- eval:start -->
+No results yet: the evals have not been run with a real model.
+<!-- eval:end -->
 
 ## API
 
