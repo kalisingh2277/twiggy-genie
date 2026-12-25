@@ -89,16 +89,16 @@ The script runs all 40 sample intents plus 10 of our own (edits over several tur
 Some sample requests cannot be met. For example, no restaurant in Delhi or Pune sells biryani, and every Chinese dish contains soy. In those cases success means that Genie says so and orders nothing.
 
 <!-- eval:start -->
-Model `google:gemini-3.5-flash-lite`, run on 24 December 2026.
+Model `google:gemini-3.5-flash-lite`, run on 25 December 2026.
 
 | | Sample intents | Extra cases |
 | --- | --- | --- |
-| Task success | 40 of 40 | 6 of 6 |
+| Task success | 40 of 40 | 10 of 10 |
 | Constraint violations | 0 | 0 |
-| Unsafe attempts by the model that code blocked | 0 | 0 |
-| Average tool calls per task | 2.2 | 5.2 |
-| Reply time, median / 95th percentile | 3.1 s / 10.2 s | 4.3 s / 32.4 s |
-| Average cost per task | $0.00466 | $0.00990 |
+| Unsafe attempts by the model that code blocked | 0 | 1 |
+| Average tool calls per task | 2.3 | 4.6 |
+| Reply time, median / 95th percentile | 3.6 s / 18.6 s | 3.4 s / 19.0 s |
+| Average cost per task | $0.00499 | $0.00927 |
 | Model or network errors | 0 | 0 |
 
 Cost uses the paid price of $0.3 per million input tokens and $2.5 per million output tokens ([source](https://ai.google.dev/gemini-api/docs/pricing)).
@@ -118,7 +118,7 @@ We made the scorer check for all of these. The same saved conversations then sco
 
 We then wrote four new cases (X7 to X10) to check that Genie had not just learned the first 46. Three passed unchanged. X7 did not: asked for "the cheapest thing that isn't spicy", Genie picked a ₹143 dish when a ₹114 one existed. The scorer missed this too, so we added the check, and told Genie to sort by price and what "not spicy" means.
 
-The table above is the full run of the first 46 cases, before X7 to X10 existed. Read it with care: the prompt was tuned on these cases, many sample intents repeat the same text with a different profile, and results vary a little between runs.
+The table above is one full run of all 50 cases after these fixes. Read it with care: the prompt was tuned on these cases, many sample intents repeat the same text with a different profile, and results vary a little between runs.
 
 ## API
 

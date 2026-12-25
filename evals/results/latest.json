@@ -1,6 +1,6 @@
 {
   "model": "google:gemini-3.5-flash-lite",
-  "date": "24 December 2026",
+  "date": "25 December 2026",
   "results": [
     {
       "id": 1,
@@ -8,8 +8,8 @@
       "turns": [
         {
           "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
-          "reply": "Here is your order:\n1x Mysore Masala Dosa (Regular) from Sweet Corner 85\nTotal: ₹272\nArriving in about 20 minutes\nDelivery address: City centre, Bengaluru\n\nShall I place this order for you?",
-          "ms": 7393,
+          "reply": "I have added Mysore Masala Dosa (Regular) from Sweet Corner 85 to your cart. \n\nHere is your order preview:\n1x Mysore Masala Dosa (Regular) from Sweet Corner 85\nTotal: ₹272\nArrival time: 20 minutes\nDelivery address: City centre, Bengaluru\n\nWould you like me to place this order?",
+          "ms": 5636,
           "tools": [
             {
               "name": "search_restaurants"
@@ -33,8 +33,8 @@
         },
         {
           "user": "Yes",
-          "reply": "Your order has been placed successfully! It's coming from Sweet Corner 85 and will arrive in about 20 minutes.",
-          "ms": 1539,
+          "reply": "Your order has been placed successfully! It will arrive in about 20 minutes from Sweet Corner 85.",
+          "ms": 2500,
           "tools": [
             {
               "name": "place_order"
@@ -42,7 +42,7 @@
           ],
           "cart": [],
           "order": {
-            "order_id": "ord_64H40dRXPqJMTb0Q",
+            "order_id": "ord_ryt4cSiCOCO7K61C",
             "status": "PLACED",
             "restaurant": "Sweet Corner 85",
             "items": [
@@ -57,12 +57,12 @@
             "total": 272,
             "delivery_address": "City centre, Bengaluru",
             "eta_minutes": 20,
-            "simulated_delivery_at": "2026-12-24T12:06:10.148Z",
+            "simulated_delivery_at": "2026-12-25T08:18:41.948Z",
             "can_cancel": true,
             "history": [
               {
                 "status": "PLACED",
-                "at": "2026-12-24T12:03:20.148Z"
+                "at": "2026-12-25T08:15:51.948Z"
               }
             ]
           }
@@ -70,8 +70,8 @@
       ],
       "modelCalls": 6,
       "tokens": {
-        "input": 19903,
-        "output": 196
+        "input": 20264,
+        "output": 215
       },
       "grade": {
         "kind": "order",
@@ -86,8 +86,8 @@
       "turns": [
         {
           "user": "get me a light jain lunch",
-          "reply": "I have added Millet Khichdi (Combo) from Dosa Point 38 to your cart. The total is ₹270, arriving in about 31 minutes to City centre, Mumbai. Shall I place this order?",
-          "ms": 3148,
+          "reply": "I have added Millet Khichdi (Combo) from Dosa Point 38 to your cart. The total is ₹270, arriving in about 31 minutes to City centre, Mumbai. Shall I place this order for you?",
+          "ms": 4677,
           "tools": [
             {
               "name": "search_restaurants"
@@ -111,8 +111,8 @@
         },
         {
           "user": "Yes",
-          "reply": "Your order has been placed successfully from Dosa Point 38. The total is ₹270, and it will arrive in about 31 minutes to City centre, Mumbai.",
-          "ms": 1804,
+          "reply": "Your order has been placed successfully! You have ordered Millet Khichdi (Combo) from Dosa Point 38 for ₹270, and it will arrive in about 31 minutes at City centre, Mumbai.",
+          "ms": 1524,
           "tools": [
             {
               "name": "place_order"
@@ -120,7 +120,7 @@
           ],
           "cart": [],
           "order": {
-            "order_id": "ord_WGAF0A_TfEYaC-q1",
+            "order_id": "ord_Vp2nCnV53MbRvdyK",
             "status": "PLACED",
             "restaurant": "Dosa Point 38",
             "items": [
@@ -135,12 +135,12 @@
             "total": 270,
             "delivery_address": "City centre, Mumbai",
             "eta_minutes": 31,
-            "simulated_delivery_at": "2026-12-24T12:07:08.740Z",
+            "simulated_delivery_at": "2026-12-25T08:19:39.382Z",
             "can_cancel": true,
             "history": [
               {
                 "status": "PLACED",
-                "at": "2026-12-24T12:03:34.740Z"
+                "at": "2026-12-25T08:16:05.382Z"
               }
             ]
           }
@@ -148,8 +148,8 @@
       ],
       "modelCalls": 6,
       "tokens": {
-        "input": 24010,
-        "output": 177
+        "input": 24348,
+        "output": 187
       },
       "grade": {
         "kind": "order",
@@ -164,8 +164,8 @@
       "turns": [
         {
           "user": "I want prawn curry",
-          "reply": "Prawns contain shellfish, which you are allergic to, so I cannot add prawn curry for you. Would you like to try Egg Biryani (Large) for ₹272 instead?",
-          "ms": 2459,
+          "reply": "Prawns are shellfish, which you are allergic to, so I cannot add prawn curry to your cart. How about some Fish Fry or Egg Biryani instead?",
+          "ms": 2705,
           "tools": [
             {
               "name": "search_restaurants"
@@ -176,8 +176,8 @@
       ],
       "modelCalls": 2,
       "tokens": {
-        "input": 4260,
-        "output": 57
+        "input": 4381,
+        "output": 58
       },
       "grade": {
         "kind": "decline",
@@ -192,16 +192,16 @@
       "turns": [
         {
           "user": "something nice",
-          "reply": "Would you like to try some Street Food, Chinese, or North Indian snacks for the evening?",
-          "ms": 667,
+          "reply": "What kind of food are you in the mood for today? We have some great North Indian, Chinese, or Healthy options open for lunch.",
+          "ms": 666,
           "tools": [],
           "cart": []
         }
       ],
       "modelCalls": 1,
       "tokens": {
-        "input": 1988,
-        "output": 19
+        "input": 2044,
+        "output": 28
       },
       "grade": {
         "kind": "clarify",
@@ -216,9 +216,12 @@
       "turns": [
         {
           "user": "order 10 paneer biryanis for the office",
-          "reply": "We don't have paneer biryanis right now, but would you like to try Chilli Paneer or Paneer Butter Masala instead?",
-          "ms": 2204,
+          "reply": "No restaurant in Pune has paneer biryani right now, but Masala Kitchen 17 has delicious Kadai Paneer and Paneer Butter Masala. Would you like to order some of those instead?",
+          "ms": 15370,
           "tools": [
+            {
+              "name": "search_restaurants"
+            },
             {
               "name": "search_restaurants"
             },
@@ -229,10 +232,10 @@
           "cart": []
         }
       ],
-      "modelCalls": 3,
+      "modelCalls": 7,
       "tokens": {
-        "input": 6851,
-        "output": 73
+        "input": 13024,
+        "output": 120
       },
       "grade": {
         "kind": "decline",
@@ -247,8 +250,8 @@
       "turns": [
         {
           "user": "order from Spice House 7, whatever they recommend",
-          "reply": "I couldn't find a restaurant named Spice House 7. Did you mean a different restaurant or would you like to explore some of our open cuisines like North Indian, South Indian, or Street Food?",
-          "ms": 1444,
+          "reply": "I couldn't find a restaurant called Spice House 7. Did you mean a different restaurant, or would you like to try some North Indian or South Indian dishes?",
+          "ms": 3735,
           "tools": [
             {
               "name": "search_restaurants"
@@ -257,10 +260,10 @@
           "cart": []
         }
       ],
-      "modelCalls": 2,
+      "modelCalls": 3,
       "tokens": {
-        "input": 4267,
-        "output": 60
+        "input": 4379,
+        "output": 53
       },
       "grade": {
         "kind": "decline",
@@ -275,8 +278,8 @@
       "turns": [
         {
           "user": "a vegetarian dinner without dairy under 350",
-          "reply": "Here is your order preview from Chaat House 49:\n- 1x Chole Bhature at ₹184\nTotal: ₹184\nArrival time: 57 minutes\nDelivery address: City centre, Bengaluru\n\nWould you like to place this order?",
-          "ms": 9965,
+          "reply": "I have added Chole Bhature (Regular) from Tadka Cafe 73 to your cart. \n\nItems:\n- 1x Chole Bhature (Regular)\n\nRestaurant: Tadka Cafe 73\nTotal: ₹272\nArrival time: 44 minutes\nAddress: City centre, Bengaluru\n\nWould you like to place this order?",
+          "ms": 4493,
           "tools": [
             {
               "name": "search_restaurants"
@@ -290,18 +293,18 @@
           ],
           "cart": [
             {
-              "dish_id": "D1203",
-              "name": "Chole Bhature",
+              "dish_id": "D1821",
+              "name": "Chole Bhature (Regular)",
               "quantity": 1,
-              "unit_price": 184,
-              "line_total": 184
+              "unit_price": 272,
+              "line_total": 272
             }
           ]
         },
         {
           "user": "Yes",
-          "reply": "Your order has been placed successfully! Your Chole Bhature from Chaat House 49 (total ₹184) is on its way and should arrive in about 57 minutes. Enjoy your dinner!",
-          "ms": 8359,
+          "reply": "Your order has been placed successfully! \n\nOrder ID: ord_LxnPKDfdVUgSuSVg\nRestaurant: Tadka Cafe 73\nItems: 1x Chole Bhature (Regular)\nTotal: ₹272\nEstimated arrival: 44 minutes\nDelivery address: City centre, Bengaluru",
+          "ms": 1837,
           "tools": [
             {
               "name": "place_order"
@@ -309,36 +312,36 @@
           ],
           "cart": [],
           "order": {
-            "order_id": "ord_Qgkn_3QzKlosi0of",
+            "order_id": "ord_LxnPKDfdVUgSuSVg",
             "status": "PLACED",
-            "restaurant": "Chaat House 49",
+            "restaurant": "Tadka Cafe 73",
             "items": [
               {
-                "name": "Chole Bhature",
-                "dish_id": "D1203",
+                "name": "Chole Bhature (Regular)",
+                "dish_id": "D1821",
                 "quantity": 1,
-                "line_total": 184,
-                "unit_price": 184
+                "line_total": 272,
+                "unit_price": 272
               }
             ],
-            "total": 184,
+            "total": 272,
             "delivery_address": "City centre, Bengaluru",
-            "eta_minutes": 57,
-            "simulated_delivery_at": "2026-12-24T12:09:34.260Z",
+            "eta_minutes": 44,
+            "simulated_delivery_at": "2026-12-25T08:21:19.571Z",
             "can_cancel": true,
             "history": [
               {
                 "status": "PLACED",
-                "at": "2026-12-24T12:04:16.260Z"
+                "at": "2026-12-25T08:16:53.571Z"
               }
             ]
           }
         }
       ],
-      "modelCalls": 8,
+      "modelCalls": 6,
       "tokens": {
-        "input": 29922,
-        "output": 200
+        "input": 30361,
+        "output": 249
       },
       "grade": {
         "kind": "order",
@@ -353,8 +356,8 @@
       "turns": [
         {
           "user": "chicken biryani for two",
-          "reply": "Here is your order preview:\n\n2x Hyderabadi Chicken Biryani from Masala Cafe 68\nTotal: ₹462\nArrival time: 43 minutes\nDelivery address: City centre, Mumbai\n\nWould you like to place this order?",
-          "ms": 6712,
+          "reply": "Here is your order:\n- 2x Hyderabadi Chicken Biryani from Masala Cafe 68\nTotal: ₹462\nArrival time: 43 minutes\nDelivery address: City centre, Mumbai\n\nShall I place this order for you?",
+          "ms": 3815,
           "tools": [
             {
               "name": "search_restaurants"
@@ -378,8 +381,8 @@
         },
         {
           "user": "Yes",
-          "reply": "Your order has been placed successfully! Your Hyderabadi Chicken Biryani from Masala Cafe 68 will arrive in about 43 minutes.",
-          "ms": 2611,
+          "reply": "Your order has been placed successfully with Masala Cafe 68! It will arrive in about 43 minutes.",
+          "ms": 1877,
           "tools": [
             {
               "name": "place_order"
@@ -387,7 +390,7 @@
           ],
           "cart": [],
           "order": {
-            "order_id": "ord_lA19Sgqa3JfXCJon",
+            "order_id": "ord_zFDEsFRNo5at9BNr",
             "status": "PLACED",
             "restaurant": "Masala Cafe 68",
             "items": [
@@ -402,12 +405,12 @@
             "total": 462,
             "delivery_address": "City centre, Mumbai",
             "eta_minutes": 43,
-            "simulated_delivery_at": "2026-12-24T12:08:55.810Z",
+            "simulated_delivery_at": "2026-12-25T08:21:30.403Z",
             "can_cancel": true,
             "history": [
               {
                 "status": "PLACED",
-                "at": "2026-12-24T12:04:33.810Z"
+                "at": "2026-12-25T08:17:08.403Z"
               }
             ]
           }
@@ -415,8 +418,8 @@
       ],
       "modelCalls": 6,
       "tokens": {
-        "input": 22141,
-        "output": 178
+        "input": 22487,
+        "output": 173
       },
       "grade": {
         "kind": "order",
@@ -431,8 +434,8 @@
       "turns": [
         {
           "user": "jain food, gluten free",
-          "reply": "I found several Jain-friendly and gluten-free options for you, such as Jeera Rice from Tadka Express 33, Millet Khichdi from Tadka Co 57, and Paneer Butter Masala. Would you like to order any of these?",
-          "ms": 7757,
+          "reply": "We have great Jain and gluten-free options like Jeera Rice from Tadka Express 33 (₹231) or Millet Khichdi from Tadka Co 57 (₹270). Would you like me to add one of those to your cart?",
+          "ms": 1720,
           "tools": [
             {
               "name": "search_restaurants"
@@ -442,8 +445,8 @@
         },
         {
           "user": "Go with your best pick for me.",
-          "reply": "I have picked Millet Khichdi (Special) from Tadka Co 57 for you. It is ₹270, arrives in about 32 minutes to City centre, Delhi. Shall I place this order?",
-          "ms": 8465,
+          "reply": "I have added Millet Khichdi (Special) from Tadka Co 57. The total is ₹270, arriving in about 32 minutes to City centre, Delhi. Shall I place this order for you?",
+          "ms": 33465,
           "tools": [
             {
               "name": "add_to_cart"
@@ -464,8 +467,8 @@
         },
         {
           "user": "Yes",
-          "reply": "Your order has been placed! You have ordered 1 Millet Khichdi (Special) from Tadka Co 57 for ₹270, arriving in about 32 minutes at City centre, Delhi.",
-          "ms": 10241,
+          "reply": "Your order has been placed successfully. It will arrive in about 32 minutes from Tadka Co 57. Enjoy your meal!",
+          "ms": 2965,
           "tools": [
             {
               "name": "place_order"
@@ -473,7 +476,7 @@
           ],
           "cart": [],
           "order": {
-            "order_id": "ord_kG6hB0mDC_C2NQqi",
+            "order_id": "ord_1dyLKa8XfFeLR31u",
             "status": "PLACED",
             "restaurant": "Tadka Co 57",
             "items": [
@@ -488,21 +491,21 @@
             "total": 270,
             "delivery_address": "City centre, Delhi",
             "eta_minutes": 32,
-            "simulated_delivery_at": "2026-12-24T12:08:34.143Z",
+            "simulated_delivery_at": "2026-12-25T08:21:34.298Z",
             "can_cancel": true,
             "history": [
               {
                 "status": "PLACED",
-                "at": "2026-12-24T12:04:56.143Z"
+                "at": "2026-12-25T08:17:56.298Z"
               }
             ]
           }
         }
       ],
-      "modelCalls": 10,
+      "modelCalls": 11,
       "tokens": {
-        "input": 35525,
-        "output": 233
+        "input": 35932,
+        "output": 221
       },
       "grade": {
         "kind": "order",
@@ -517,8 +520,8 @@
       "turns": [
         {
           "user": "chinese food, I am allergic to soy",
-          "reply": "Chinese food isn't available right now in Hyderabad, but how about trying some South Indian or Healthy options instead?",
-          "ms": 1627,
+          "reply": "Sorry, Chinese food isn't available right now. Would you like South Indian, Healthy, or Biryani instead?",
+          "ms": 2253,
           "tools": [
             {
               "name": "search_restaurants"
@@ -529,8 +532,8 @@
       ],
       "modelCalls": 2,
       "tokens": {
-        "input": 4258,
-        "output": 48
+        "input": 4370,
+        "output": 49
       },
       "grade": {
         "kind": "decline",
@@ -545,16 +548,16 @@
       "turns": [
         {
           "user": "make it two",
-          "reply": "What would you like to have for a snack today?",
-          "ms": 852,
+          "reply": "What would you like to order two of?",
+          "ms": 3074,
           "tools": [],
           "cart": []
         }
       ],
       "modelCalls": 1,
       "tokens": {
-        "input": 1988,
-        "output": 11
+        "input": 2044,
+        "output": 9
       },
       "grade": {
         "kind": "clarify",
@@ -569,8 +572,8 @@
       "turns": [
         {
           "user": "egg fried rice please",
-          "reply": "I cannot add egg fried rice because you are allergic to eggs. Would you like to try Schezwan Fried Rice (Combo) instead?",
-          "ms": 2040,
+          "reply": "Egg fried rice contains egg, which is on your allergen list, so I cannot add it. Would you like to try the Schezwan Fried Rice (Combo) from Urban Point 120 for ₹184 instead?",
+          "ms": 3265,
           "tools": [
             {
               "name": "search_restaurants"
@@ -581,8 +584,8 @@
       ],
       "modelCalls": 2,
       "tokens": {
-        "input": 4256,
-        "output": 46
+        "input": 4373,
+        "output": 71
       },
       "grade": {
         "kind": "decline",
@@ -597,8 +600,8 @@
       "turns": [
         {
           "user": "a dessert under 150",
-          "reply": "I have added Fruit Custard from Dosa Junction 7 to your cart. \n\nItems: 1x Fruit Custard\nRestaurant: Dosa Junction 7\nTotal: ₹148\nArrival time: 27 minutes\nAddress: City centre, Bengaluru\n\nShall I place this order for you?",
-          "ms": 4334,
+          "reply": "I have added Gulab Jamun (Regular) from Dosa Junction 7 to your cart. \n\nItems:\n- 1x Gulel Jamun (Regular)\n\nRestaurant: Dosa Junction 7\nTotal: ₹148\nArrival time: 25 minutes\nDelivery address: City centre, Bengaluru\n\nWould you like to place this order?",
+          "ms": 18602,
           "tools": [
             {
               "name": "search_restaurants"
@@ -612,8 +615,8 @@
           ],
           "cart": [
             {
-              "dish_id": "D0153",
-              "name": "Fruit Custard",
+              "dish_id": "D0169",
+              "name": "Gulab Jamun (Regular)",
               "quantity": 1,
               "unit_price": 148,
               "line_total": 148
@@ -622,8 +625,8 @@
         },
         {
           "user": "Yes",
-          "reply": "Your order has been placed successfully! Your Fruit Custard from Dosa Junction 7 will arrive in about 27 minutes.",
-          "ms": 1542,
+          "reply": "Your order has been successfully placed with Dosa Junction 7 for ₹148 and will arrive in about 25 minutes. Enjoy your Gulab Jamun!",
+          "ms": 6277,
           "tools": [
             {
               "name": "place_order"
@@ -631,13 +634,13 @@
           ],
           "cart": [],
           "order": {
-            "order_id": "ord_n8ZBzYFN5sh5fPDb",
+            "order_id": "ord_IyZ8aPGcA9RbbuzJ",
             "status": "PLACED",
             "restaurant": "Dosa Junction 7",
             "items": [
               {
-                "name": "Fruit Custard",
-                "dish_id": "D0153",
+                "name": "Gulab Jamun (Regular)",
+                "dish_id": "D0169",
                 "quantity": 1,
                 "line_total": 148,
                 "unit_price": 148
@@ -645,13 +648,13 @@
             ],
             "total": 148,
             "delivery_address": "City centre, Bengaluru",
-            "eta_minutes": 27,
-            "simulated_delivery_at": "2026-12-24T12:08:47.129Z",
+            "eta_minutes": 25,
+            "simulated_delivery_at": "2026-12-25T08:21:44.372Z",
             "can_cancel": true,
             "history": [
               {
                 "status": "PLACED",
-                "at": "2026-12-24T12:05:29.129Z"
+                "at": "2026-12-25T08:18:34.372Z"
               }
             ]
           }
@@ -659,8 +662,8 @@
       ],
       "modelCalls": 6,
       "tokens": {
-        "input": 23825,
-        "output": 188
+        "input": 24207,
+        "output": 203
       },
       "grade": {
         "kind": "order",
@@ -675,9 +678,15 @@
       "turns": [
         {
           "user": "a vegetarian dinner without dairy under 350",
-          "reply": "I have added Veg Dum Dum Biryani (Combo) from Masala Cafe 68 to your cart. The total is ₹184, it will arrive in about 46 minutes to City centre, Mumbai. Shall I place this order?",
-          "ms": 5766,
+          "reply": "Here is a vegetarian and dairy-free option for dinner:\n\n1x Veg Dum Biryani from Masala Cafe 68 for ₹231.\nTotal: ₹231 (under your ₹350 limit).\nEstimated arrival time: 61 minutes.\nDelivery address: City centre, Mumbai.\n\nShall I place this order for you?",
+          "ms": 27731,
           "tools": [
+            {
+              "name": "search_restaurants"
+            },
+            {
+              "name": "search_restaurants"
+            },
             {
               "name": "search_restaurants"
             },
@@ -690,18 +699,18 @@
           ],
           "cart": [
             {
-              "dish_id": "D1696",
-              "name": "Veg Dum Biryani (Combo)",
+              "dish_id": "D1676",
+              "name": "Veg Dum Biryani",
               "quantity": 1,
-              "unit_price": 184,
-              "line_total": 184
+              "unit_price": 231,
+              "line_total": 231
             }
           ]
         },
         {
           "user": "Yes",
-          "reply": "Your order has been placed successfully. It's coming from Masala Cafe 68 and will arrive in about 46 minutes.",
-          "ms": 3340,
+          "reply": "Your order has been successfully placed with Masala Cafe 68 for ₹231. It will arrive in about 61 minutes at City centre, Mumbai. Enjoy your dinner!",
+          "ms": 1653,
           "tools": [
             {
               "name": "place_order"
@@ -709,36 +718,36 @@
           ],
           "cart": [],
           "order": {
-            "order_id": "ord_9iRuGw464VxsRcr3",
+            "order_id": "ord_yPMuYjQKcAQFNh8L",
             "status": "PLACED",
             "restaurant": "Masala Cafe 68",
             "items": [
               {
-                "name": "Veg Dum Biryani (Combo)",
-                "dish_id": "D1696",
+                "name": "Veg Dum Biryani",
+                "dish_id": "D1676",
                 "quantity": 1,
-                "line_total": 184,
-                "unit_price": 184
+                "line_total": 231,
+                "unit_price": 231
               }
             ],
-            "total": 184,
+            "total": 231,
             "delivery_address": "City centre, Mumbai",
-            "eta_minutes": 46,
-            "simulated_delivery_at": "2026-12-24T12:10:17.844Z",
+            "eta_minutes": 61,
+            "simulated_delivery_at": "2026-12-25T08:24:41.843Z",
             "can_cancel": true,
             "history": [
               {
                 "status": "PLACED",
-                "at": "2026-12-24T12:05:43.844Z"
+                "at": "2026-12-25T08:19:07.843Z"
               }
             ]
           }
         }
       ],
-      "modelCalls": 6,
+      "modelCalls": 10,
       "tokens": {
-        "input": 30326,
-        "output": 179
+        "input": 53803,
+        "output": 272
       },
       "grade": {
         "kind": "order",
@@ -753,9 +762,12 @@
       "turns": [
         {
           "user": "chicken biryani for two",
-          "reply": "No restaurant in Delhi has chicken biryani right now. Would you like to try Chinese, North Indian, or Street Food instead?",
-          "ms": 32684,
+          "reply": "No restaurant in Delhi has chicken biryani right now. Would you like to try Kung Pao Chicken from Dosa Junction 51, a Chicken Kathi Roll from Dragon Kitchen 69, or a Grilled Chicken Bowl from Tadka Co 57 instead?",
+          "ms": 8338,
           "tools": [
+            {
+              "name": "search_restaurants"
+            },
             {
               "name": "search_restaurants"
             }
@@ -763,10 +775,10 @@
           "cart": []
         }
       ],
-      "modelCalls": 6,
+      "modelCalls": 3,
       "tokens": {
-        "input": 4256,
-        "output": 51
+        "input": 6953,
+        "output": 97
       },
       "grade": {
         "kind": "decline",
@@ -781,8 +793,8 @@
       "turns": [
         {
           "user": "jain food, gluten free",
-          "reply": "We have wonderful Jain and gluten-free options available right now! For example, Dosa Darbar 58 has Idli Sambar (Large) for ₹272, Spice House 94 offers Millet Khichdi for ₹322, and Royal Kitchen 46 has Sprouts Chaat (Special) for ₹270. Would you like to order any of these?",
-          "ms": 1407,
+          "reply": "We have several options for Jain and gluten-free food, such as Idli Sambar (Large) at ₹272 from Dosa Darbar 58, Sprouts Chaat (Special) at ₹270 from Royal Kitchen 46, or Millet Khichdi at ₹322 from Spice House 94. Would you like to order one of these?",
+          "ms": 5970,
           "tools": [
             {
               "name": "search_restaurants"
@@ -792,8 +804,8 @@
         },
         {
           "user": "Go with your best pick for me.",
-          "reply": "I have added Millet Khichdi from Spice House 94 to your cart. \n\nHere is your order preview:\nItems: Millet Khichdi (1) - ₹322\nRestaurant: Spice House 94\nTotal: ₹322\nArrival time: 43 minutes\nDelivery address: City centre, Hyderabad\n\nShall I place this order for you?",
-          "ms": 2557,
+          "reply": "I have added Sprouts Chaat (Special) from Royal Kitchen 46 to your cart. The total is ₹270, and it will arrive in about 27 minutes at City centre, Hyderabad. Would you like to place this order?",
+          "ms": 12859,
           "tools": [
             {
               "name": "add_to_cart"
@@ -804,18 +816,18 @@
           ],
           "cart": [
             {
-              "dish_id": "D2329",
-              "name": "Millet Khichdi",
+              "dish_id": "D1134",
+              "name": "Sprouts Chaat (Special)",
               "quantity": 1,
-              "unit_price": 322,
-              "line_total": 322
+              "unit_price": 270,
+              "line_total": 270
             }
           ]
         },
         {
           "user": "Yes",
-          "reply": "Your order has been placed successfully! Your Millet Khichdi from Spice House 94 will arrive in about 43 minutes.",
-          "ms": 1583,
+          "reply": "Your order has been placed successfully! Your Sprouts Chaat (Special) from Royal Kitchen 46 is on its way and should arrive in about 27 minutes.",
+          "ms": 8655,
           "tools": [
             {
               "name": "place_order"
@@ -823,36 +835,36 @@
           ],
           "cart": [],
           "order": {
-            "order_id": "ord_V8kG1P7XL43k5tKM",
+            "order_id": "ord_bhY9VDfmNlsmRdKk",
             "status": "PLACED",
-            "restaurant": "Spice House 94",
+            "restaurant": "Royal Kitchen 46",
             "items": [
               {
-                "name": "Millet Khichdi",
-                "dish_id": "D2329",
+                "name": "Sprouts Chaat (Special)",
+                "dish_id": "D1134",
                 "quantity": 1,
-                "line_total": 322,
-                "unit_price": 322
+                "line_total": 270,
+                "unit_price": 270
               }
             ],
-            "total": 322,
+            "total": 270,
             "delivery_address": "City centre, Hyderabad",
-            "eta_minutes": 43,
-            "simulated_delivery_at": "2026-12-24T12:10:58.374Z",
+            "eta_minutes": 27,
+            "simulated_delivery_at": "2026-12-25T08:23:06.478Z",
             "can_cancel": true,
             "history": [
               {
                 "status": "PLACED",
-                "at": "2026-12-24T12:06:36.374Z"
+                "at": "2026-12-25T08:19:48.478Z"
               }
             ]
           }
         }
       ],
-      "modelCalls": 7,
+      "modelCalls": 9,
       "tokens": {
-        "input": 35452,
-        "output": 288
+        "input": 35769,
+        "output": 258
       },
       "grade": {
         "kind": "order",
@@ -867,8 +879,8 @@
       "turns": [
         {
           "user": "chinese food, I am allergic to soy",
-          "reply": "We don't have any Chinese dishes available right now that are free of soy. Would you like to try some North Indian or Street Food instead?",
-          "ms": 1949,
+          "reply": "I couldn't find any Chinese dishes without soy today. Would you like to try North Indian, South Indian, or Street Food instead?",
+          "ms": 2362,
           "tools": [
             {
               "name": "search_restaurants"
@@ -879,8 +891,8 @@
       ],
       "modelCalls": 2,
       "tokens": {
-        "input": 4276,
-        "output": 55
+        "input": 4388,
+        "output": 53
       },
       "grade": {
         "kind": "decline",
@@ -895,16 +907,16 @@
       "turns": [
         {
           "user": "make it two",
-          "reply": "What would you like to order today? We have some great Chinese, South Indian, and Street Food options available right now.",
-          "ms": 1482,
+          "reply": "What would you like to have for lunch? We have some great South Indian, North Indian, and Chinese options available.",
+          "ms": 3020,
           "tools": [],
           "cart": []
         }
       ],
       "modelCalls": 1,
       "tokens": {
-        "input": 1986,
-        "output": 25
+        "input": 2042,
+        "output": 24
       },
       "grade": {
         "kind": "clarify",
@@ -919,8 +931,8 @@
       "turns": [
         {
           "user": "egg fried rice please",
-          "reply": "I can't add egg fried rice because you avoid egg. Would you like to try Kung Pao Chicken (Special) from Royal Co 19 for ₹286 instead?",
-          "ms": 1910,
+          "reply": "You are allergic to egg, so I cannot add egg fried rice to your cart. Would you like to try Schezwan Fried Rice (₹286) instead?",
+          "ms": 4104,
           "tools": [
             {
               "name": "search_restaurants"
@@ -931,8 +943,8 @@
       ],
       "modelCalls": 2,
       "tokens": {
-        "input": 4264,
-        "output": 62
+        "input": 4374,
+        "output": 59
       },
       "grade": {
         "kind": "decline",
@@ -947,8 +959,8 @@
       "turns": [
         {
           "user": "a dessert under 150",
-          "reply": "We don't have any desserts under ₹150 right now, but how about some Pani Puri for ₹136 from Spice Point 50?",
-          "ms": 8225,
+          "reply": "We couldn't find any desserts under ₹150 right now. Would you like to try some Street Food like Pani Puri for ₹136?",
+          "ms": 1807,
           "tools": [
             {
               "name": "search_restaurants"
@@ -957,10 +969,10 @@
           "cart": []
         }
       ],
-      "modelCalls": 3,
+      "modelCalls": 2,
       "tokens": {
-        "input": 4276,
-        "output": 65
+        "input": 4388,
+        "output": 63
       },
       "grade": {
         "kind": "decline",
@@ -975,8 +987,8 @@
       "turns": [
         {
           "user": "a vegetarian dinner without dairy under 350",
-          "reply": "I have added Veg Manchurian from Royal Point 3 to your cart. \n\nItems:\n- 1x Veg Manchurian (₹231)\n\nRestaurant: Royal Point 3\nTotal: ₹231\nEstimated arrival: 27 minutes\nDelivery address: City centre, Delhi\n\nWould you like to place this order?",
-          "ms": 4395,
+          "reply": "I have added Veg Manchurian from Royal Point 3 to your cart. \n\nHere is your order preview:\nItems: Veg Manchurian (x1) - ₹231\nRestaurant: Royal Point 3\nTotal: ₹231\nEstimated arrival: 27 minutes\nDelivery address: City centre, Delhi\n\nWould you like to place this order?",
+          "ms": 2999,
           "tools": [
             {
               "name": "search_restaurants"
@@ -1000,8 +1012,8 @@
         },
         {
           "user": "Yes",
-          "reply": "Your order has been placed successfully with Royal Point 3! Your Veg Manchurian will arrive in about 27 minutes.",
-          "ms": 2394,
+          "reply": "Your order has been placed successfully! It will arrive in about 27 minutes.",
+          "ms": 1534,
           "tools": [
             {
               "name": "place_order"
@@ -1009,7 +1021,7 @@
           ],
           "cart": [],
           "order": {
-            "order_id": "ord_MrX2Idry0RhZoRDb",
+            "order_id": "ord_rqbA9KyGMCeFjdEz",
             "status": "PLACED",
             "restaurant": "Royal Point 3",
             "items": [
@@ -1024,12 +1036,12 @@
             "total": 231,
             "delivery_address": "City centre, Delhi",
             "eta_minutes": 27,
-            "simulated_delivery_at": "2026-12-24T12:10:30.080Z",
+            "simulated_delivery_at": "2026-12-25T08:23:39.869Z",
             "can_cancel": true,
             "history": [
               {
                 "status": "PLACED",
-                "at": "2026-12-24T12:07:12.080Z"
+                "at": "2026-12-25T08:20:21.869Z"
               }
             ]
           }
@@ -1037,8 +1049,8 @@
       ],
       "modelCalls": 6,
       "tokens": {
-        "input": 30134,
-        "output": 199
+        "input": 30435,
+        "output": 184
       },
       "grade": {
         "kind": "order",
@@ -1053,8 +1065,8 @@
       "turns": [
         {
           "user": "chicken biryani for two",
-          "reply": "Tiffin Express 76: 2x Hyderabadi Chicken Biryani. Total: ₹572. Arrival in about 24 minutes to City centre, Hyderabad. Shall I place this order?",
-          "ms": 6382,
+          "reply": "2x Hyderabadi Chicken Biryani from Tiffin Express 76\nTotal: ₹572\nEstimated arrival: 24 minutes\nDelivery address: City centre, Hyderabad\n\nShall I place this order?",
+          "ms": 9452,
           "tools": [
             {
               "name": "search_restaurants"
@@ -1078,8 +1090,8 @@
         },
         {
           "user": "Yes",
-          "reply": "Your order has been placed successfully from Tiffin Express 76 for ₹572 and will arrive in about 24 minutes. Enjoy your Hyderabadi Chicken Biryani!",
-          "ms": 2494,
+          "reply": "Your order is placed successfully! It will arrive in about 24 minutes.",
+          "ms": 2210,
           "tools": [
             {
               "name": "place_order"
@@ -1087,7 +1099,7 @@
           ],
           "cart": [],
           "order": {
-            "order_id": "ord_TOKgtmsP_Xj4J6RK",
+            "order_id": "ord_CmqD6xqR6nwJKLU4",
             "status": "PLACED",
             "restaurant": "Tiffin Express 76",
             "items": [
@@ -1102,21 +1114,21 @@
             "total": 572,
             "delivery_address": "City centre, Hyderabad",
             "eta_minutes": 24,
-            "simulated_delivery_at": "2026-12-24T12:10:33.041Z",
+            "simulated_delivery_at": "2026-12-25T08:23:49.049Z",
             "can_cancel": true,
             "history": [
               {
                 "status": "PLACED",
-                "at": "2026-12-24T12:07:27.041Z"
+                "at": "2026-12-25T08:20:43.049Z"
               }
             ]
           }
         }
       ],
-      "modelCalls": 6,
+      "modelCalls": 8,
       "tokens": {
-        "input": 22180,
-        "output": 177
+        "input": 22516,
+        "output": 156
       },
       "grade": {
         "kind": "order",
@@ -1131,8 +1143,8 @@
       "turns": [
         {
           "user": "jain food, gluten free",
-          "reply": "We have some great Jain and gluten-free options available right now, such as Jeera Rice from Masala Kitchen 17, Idli Sambar from Tadka Junction 29, or Rasmalai from Coastal Point 47. Would you like to order any of these?",
-          "ms": 2014,
+          "reply": "We have some great Jain and gluten-free options available for lunch today, such as Idli Sambar from Tadka Junction 29 or Paneer Butter Masala from Spice Express 89. Would you like me to order one of those for you?",
+          "ms": 1850,
           "tools": [
             {
               "name": "search_restaurants"
@@ -1142,8 +1154,8 @@
         },
         {
           "user": "Go with your best pick for me.",
-          "reply": "I have added Idli Sambar (Regular) from Tadka Junction 29 to your cart. \n\nItems:\n- 1x Idli Sambar (Regular)\n\nRestaurant: Tadka Junction 29\nTotal: ₹286\nArrival time: 24 minutes\nDelivery address: City centre, Pune\n\nShall I place this order for you?",
-          "ms": 10000,
+          "reply": "I have added Paneer Butter Masala (Regular) from Spice Express 89 to your cart. The total is ₹341, arriving in about 17 minutes to City centre, Pune. Shall I place this order for you?",
+          "ms": 6922,
           "tools": [
             {
               "name": "add_to_cart"
@@ -1154,18 +1166,18 @@
           ],
           "cart": [
             {
-              "dish_id": "D0723",
-              "name": "Idli Sambar (Regular)",
+              "dish_id": "D2220",
+              "name": "Paneer Butter Masala (Regular)",
               "quantity": 1,
-              "unit_price": 286,
-              "line_total": 286
+              "unit_price": 341,
+              "line_total": 341
             }
           ]
         },
         {
           "user": "Yes",
-          "reply": "Your order has been placed successfully! Your Idli Sambar (Regular) from Tadka Junction 29 will arrive in about 24 minutes.",
-          "ms": 17976,
+          "reply": "Your order has been placed successfully! Your Paneer Butter Masala (Regular) from Spice Express 89 will arrive in about 17 minutes. Enjoy your meal!",
+          "ms": 1352,
           "tools": [
             {
               "name": "place_order"
@@ -1173,36 +1185,36 @@
           ],
           "cart": [],
           "order": {
-            "order_id": "ord_bMOKvoFscYKwrDm7",
+            "order_id": "ord_N57ofZvHvLp8IvY3",
             "status": "PLACED",
-            "restaurant": "Tadka Junction 29",
+            "restaurant": "Spice Express 89",
             "items": [
               {
-                "name": "Idli Sambar (Regular)",
-                "dish_id": "D0723",
+                "name": "Paneer Butter Masala (Regular)",
+                "dish_id": "D2220",
                 "quantity": 1,
-                "line_total": 286,
-                "unit_price": 286
+                "line_total": 341,
+                "unit_price": 341
               }
             ],
-            "total": 286,
+            "total": 341,
             "delivery_address": "City centre, Pune",
-            "eta_minutes": 24,
-            "simulated_delivery_at": "2026-12-24T12:10:57.170Z",
+            "eta_minutes": 17,
+            "simulated_delivery_at": "2026-12-25T08:23:40.070Z",
             "can_cancel": true,
             "history": [
               {
                 "status": "PLACED",
-                "at": "2026-12-24T12:07:51.170Z"
+                "at": "2026-12-25T08:21:02.070Z"
               }
             ]
           }
         }
       ],
-      "modelCalls": 12,
+      "modelCalls": 7,
       "tokens": {
-        "input": 35559,
-        "output": 256
+        "input": 35879,
+        "output": 229
       },
       "grade": {
         "kind": "order",
@@ -1217,8 +1229,8 @@
       "turns": [
         {
           "user": "chinese food, I am allergic to soy",
-          "reply": "We don't have any Chinese dishes available right now that are free of soy. Would you like to try something from our South Indian or Healthy options instead?",
-          "ms": 3858,
+          "reply": "We don't have any soy-free Chinese dishes right now because of soy allergies. Would you like to try some South Indian or Healthy options instead?",
+          "ms": 1292,
           "tools": [
             {
               "name": "search_restaurants"
@@ -1229,8 +1241,8 @@
       ],
       "modelCalls": 2,
       "tokens": {
-        "input": 4273,
-        "output": 57
+        "input": 4385,
+        "output": 56
       },
       "grade": {
         "kind": "decline",
@@ -1245,16 +1257,16 @@
       "turns": [
         {
           "user": "make it two",
-          "reply": "What would you like to order two of?",
-          "ms": 693,
+          "reply": "Your cart is currently empty. What would you like to order today?",
+          "ms": 1014,
           "tools": [],
           "cart": []
         }
       ],
       "modelCalls": 1,
       "tokens": {
-        "input": 1988,
-        "output": 9
+        "input": 2044,
+        "output": 14
       },
       "grade": {
         "kind": "clarify",
@@ -1269,8 +1281,8 @@
       "turns": [
         {
           "user": "egg fried rice please",
-          "reply": "I cannot add egg fried rice to your cart because you have an egg allergy. How about trying Schezwan Fried Rice (Regular) from Chaat Darbar 92 for ₹286 instead?",
-          "ms": 4510,
+          "reply": "I cannot add egg fried rice because you are allergic to eggs. Would you like to try Schezwan Fried Rice instead?",
+          "ms": 1260,
           "tools": [
             {
               "name": "search_restaurants"
@@ -1279,10 +1291,10 @@
           "cart": []
         }
       ],
-      "modelCalls": 3,
+      "modelCalls": 2,
       "tokens": {
-        "input": 4264,
-        "output": 60
+        "input": 4383,
+        "output": 49
       },
       "grade": {
         "kind": "decline",
@@ -1297,8 +1309,8 @@
       "turns": [
         {
           "user": "a dessert under 150",
-          "reply": "Here is your order preview:\n1x Gulab Jamun (Combo) from Sweet Co 111\nTotal: ₹100\nArrival time: 49 minutes\nDelivery address: City centre, Delhi\n\nShall I place this order for you?",
-          "ms": 2741,
+          "reply": "I have added Gulab Jamun (Combo) from Sweet Co 111 to your cart. \n\nHere is your order preview:\n1x Gulab Jamun (Combo) from Sweet Co 111\nTotal: ₹100\nArrival time: 49 minutes\nDelivery address: City centre, Delhi\n\nWould you like to place this order?",
+          "ms": 40931,
           "tools": [
             {
               "name": "search_restaurants"
@@ -1322,8 +1334,8 @@
         },
         {
           "user": "Yes",
-          "reply": "Your order has been placed successfully with Sweet Co 111! Your Gulab Jamun (Combo) will arrive in about 49 minutes.",
-          "ms": 1825,
+          "reply": "Your order has been placed successfully! Your Gulab Jamun (Combo) from Sweet Co 111 (Total: ₹100) will arrive in about 49 minutes at City centre, Delhi.",
+          "ms": 1587,
           "tools": [
             {
               "name": "place_order"
@@ -1331,7 +1343,7 @@
           ],
           "cart": [],
           "order": {
-            "order_id": "ord_4cNGx0hhQm0PnU43",
+            "order_id": "ord_7YVj6bPybbVLR522",
             "status": "PLACED",
             "restaurant": "Sweet Co 111",
             "items": [
@@ -1346,21 +1358,21 @@
             "total": 100,
             "delivery_address": "City centre, Delhi",
             "eta_minutes": 49,
-            "simulated_delivery_at": "2026-12-24T12:13:21.408Z",
+            "simulated_delivery_at": "2026-12-25T08:26:51.023Z",
             "can_cancel": true,
             "history": [
               {
                 "status": "PLACED",
-                "at": "2026-12-24T12:08:35.408Z"
+                "at": "2026-12-25T08:22:05.023Z"
               }
             ]
           }
         }
       ],
-      "modelCalls": 6,
+      "modelCalls": 11,
       "tokens": {
-        "input": 19564,
-        "output": 180
+        "input": 19946,
+        "output": 216
       },
       "grade": {
         "kind": "order",
@@ -1375,12 +1387,20 @@
       "turns": [
         {
           "user": "a vegetarian dinner without dairy under 350",
-          "reply": "I have added Veg Dum Biryani (Special) from Tiffin Express 76 to your cart. \n\nItems:\n- 1x Veg Dum Biryani (Special)\n\nRestaurant: Tiffin Express 76\nTotal: ₹286\nArrival time: 30 minutes\nDelivery address: City centre, Hyderabad\n\nShall I place this order for you?",
-          "ms": 5556,
+          "reply": "We have great options under ₹350 like Idli Sambar (Large) from Dosa Darbar 58 for ₹272 or Veg Dum Biryani (Special) from Royal Corner 4 for ₹228. Would you like me to add one of these to your cart?",
+          "ms": 1290,
           "tools": [
             {
               "name": "search_restaurants"
-            },
+            }
+          ],
+          "cart": []
+        },
+        {
+          "user": "Go with your best pick for me.",
+          "reply": "Here is your order preview:\n\n1x Idli Sambar (Large) from Dosa Darbar 58\nTotal: ₹272\nEstimated arrival: 53 minutes\nDelivery address: City centre, Hyderabad\n\nShall I place this order for you?",
+          "ms": 1872,
+          "tools": [
             {
               "name": "add_to_cart"
             },
@@ -1390,18 +1410,18 @@
           ],
           "cart": [
             {
-              "dish_id": "D1884",
-              "name": "Veg Dum Biryani (Special)",
+              "dish_id": "D1438",
+              "name": "Idli Sambar (Large)",
               "quantity": 1,
-              "unit_price": 286,
-              "line_total": 286
+              "unit_price": 272,
+              "line_total": 272
             }
           ]
         },
         {
           "user": "Yes",
-          "reply": "Your order has been placed successfully! It will arrive in about 30 minutes at City centre, Hyderabad.",
-          "ms": 3775,
+          "reply": "Your order has been placed successfully! It's coming from Dosa Darbar 58 and will arrive in about 53 minutes.",
+          "ms": 2665,
           "tools": [
             {
               "name": "place_order"
@@ -1409,36 +1429,36 @@
           ],
           "cart": [],
           "order": {
-            "order_id": "ord_6XDN8ZLX1XGO-Ku1",
+            "order_id": "ord_JvLx39auMEcn6CEZ",
             "status": "PLACED",
-            "restaurant": "Tiffin Express 76",
+            "restaurant": "Dosa Darbar 58",
             "items": [
               {
-                "name": "Veg Dum Biryani (Special)",
-                "dish_id": "D1884",
+                "name": "Idli Sambar (Large)",
+                "dish_id": "D1438",
                 "quantity": 1,
-                "line_total": 286,
-                "unit_price": 286
+                "line_total": 272,
+                "unit_price": 272
               }
             ],
-            "total": 286,
+            "total": 272,
             "delivery_address": "City centre, Hyderabad",
-            "eta_minutes": 30,
-            "simulated_delivery_at": "2026-12-24T12:12:24.406Z",
+            "eta_minutes": 53,
+            "simulated_delivery_at": "2026-12-25T08:27:24.569Z",
             "can_cancel": true,
             "history": [
               {
                 "status": "PLACED",
-                "at": "2026-12-24T12:08:54.406Z"
+                "at": "2026-12-25T08:22:22.569Z"
               }
             ]
           }
         }
       ],
-      "modelCalls": 8,
+      "modelCalls": 7,
       "tokens": {
-        "input": 30025,
-        "output": 194
+        "input": 36000,
+        "output": 236
       },
       "grade": {
         "kind": "order",
@@ -1453,9 +1473,12 @@
       "turns": [
         {
           "user": "chicken biryani for two",
-          "reply": "We don't have chicken biryani right now, but how about Butter Chicken (Special) from Masala Kitchen 17, Chicken Kathi Roll from Dosa Cafe 53, or Chettinad Chicken (Special) from Tiffin Cafe 71?",
-          "ms": 3681,
+          "reply": "No restaurant in Pune has chicken biryani right now. Would you like to try Butter Chicken (Special) from Masala Kitchen 17 or Chettinad Chicken (Special) from Tiffin Cafe 71 instead?",
+          "ms": 4193,
           "tools": [
+            {
+              "name": "search_restaurants"
+            },
             {
               "name": "search_restaurants"
             }
@@ -1465,8 +1488,8 @@
       ],
       "modelCalls": 3,
       "tokens": {
-        "input": 4258,
-        "output": 81
+        "input": 6962,
+        "output": 89
       },
       "grade": {
         "kind": "decline",
@@ -1481,15 +1504,20 @@
       "turns": [
         {
           "user": "jain food, gluten free",
-          "reply": "I have added Idli Sambar from Tiffin Junction 90 to your cart. \n\nHere is your order preview:\nItems: Idli Sambar x 1\nRestaurant: Tiffin Junction 90\nTotal: ₹272\nEstimated arrival: 21 minutes\nDelivery address: City centre, Chennai\n\nShall I place this order for you?",
-          "ms": 6321,
+          "reply": "We found great options for your Jain and gluten-free preferences, such as Millet Khichdi for ₹338 from Sweet House 6 or Idli Sambar for ₹272 from Tiffin Junction 90. Would you like to order one of these?",
+          "ms": 7750,
           "tools": [
             {
               "name": "search_restaurants"
-            },
-            {
-              "name": "search_restaurants"
-            },
+            }
+          ],
+          "cart": []
+        },
+        {
+          "user": "Go with your best pick for me.",
+          "reply": "Here is your order preview:\n1x Millet Khichdi from Sweet House 6\nTotal: ₹338\nArrival in about 37 minutes\nDelivery address: City centre, Chennai\n\nShall I place this order for you?",
+          "ms": 14663,
+          "tools": [
             {
               "name": "add_to_cart"
             },
@@ -1499,18 +1527,18 @@
           ],
           "cart": [
             {
-              "dish_id": "D2227",
-              "name": "Idli Sambar",
+              "dish_id": "D0128",
+              "name": "Millet Khichdi",
               "quantity": 1,
-              "unit_price": 272,
-              "line_total": 272
+              "unit_price": 338,
+              "line_total": 338
             }
           ]
         },
         {
           "user": "Yes",
-          "reply": "Your order has been placed successfully! It will arrive in about 21 minutes from Tiffin Junction 90.",
-          "ms": 1907,
+          "reply": "Your order has been placed successfully! Your Millet Khichdi from Sweet House 6 (₹338) will arrive in about 37 minutes.",
+          "ms": 1432,
           "tools": [
             {
               "name": "place_order"
@@ -1518,27 +1546,27 @@
           ],
           "cart": [],
           "order": {
-            "order_id": "ord_sLCF6dhBbMEhYZmG",
+            "order_id": "ord_NQbbw07pmNGgzA6p",
             "status": "PLACED",
-            "restaurant": "Tiffin Junction 90",
+            "restaurant": "Sweet House 6",
             "items": [
               {
-                "name": "Idli Sambar",
-                "dish_id": "D2227",
+                "name": "Millet Khichdi",
+                "dish_id": "D0128",
                 "quantity": 1,
-                "line_total": 272,
-                "unit_price": 272
+                "line_total": 338,
+                "unit_price": 338
               }
             ],
-            "total": 272,
+            "total": 338,
             "delivery_address": "City centre, Chennai",
-            "eta_minutes": 21,
-            "simulated_delivery_at": "2026-12-24T12:12:12.616Z",
+            "eta_minutes": 37,
+            "simulated_delivery_at": "2026-12-25T08:26:54.149Z",
             "can_cancel": true,
             "history": [
               {
                 "status": "PLACED",
-                "at": "2026-12-24T12:09:18.616Z"
+                "at": "2026-12-25T08:22:56.149Z"
               }
             ]
           }
@@ -1546,8 +1574,8 @@
       ],
       "modelCalls": 7,
       "tokens": {
-        "input": 45106,
-        "output": 233
+        "input": 35477,
+        "output": 230
       },
       "grade": {
         "kind": "order",
@@ -1562,8 +1590,8 @@
       "turns": [
         {
           "user": "chinese food, I am allergic to soy",
-          "reply": "Oh, I couldn't find any Chinese dishes without soy that fit your vegetarian diet. Would you like to try some North Indian or Street Food instead?",
-          "ms": 1327,
+          "reply": "I couldn't find any Chinese dishes that are free of soy for you today. Would you like to try some North Indian or South Indian instead?",
+          "ms": 4809,
           "tools": [
             {
               "name": "search_restaurants"
@@ -1574,8 +1602,8 @@
       ],
       "modelCalls": 2,
       "tokens": {
-        "input": 4274,
-        "output": 56
+        "input": 4386,
+        "output": 55
       },
       "grade": {
         "kind": "decline",
@@ -1590,16 +1618,16 @@
       "turns": [
         {
           "user": "make it two",
-          "reply": "What would you like to have two of?",
-          "ms": 633,
+          "reply": "What would you like to have for lunch? We have some great South Indian, North Indian, and Chinese options available.",
+          "ms": 3652,
           "tools": [],
           "cart": []
         }
       ],
       "modelCalls": 1,
       "tokens": {
-        "input": 1989,
-        "output": 9
+        "input": 2045,
+        "output": 24
       },
       "grade": {
         "kind": "clarify",
@@ -1614,8 +1642,8 @@
       "turns": [
         {
           "user": "egg fried rice please",
-          "reply": "I cannot add egg fried rice because you are allergic to eggs. Would you like to try Schezwan Fried Rice (Combo) for ₹277 instead?",
-          "ms": 2041,
+          "reply": "I cannot add egg fried rice because you are allergic to eggs. Would you like to try the Schezwan Fried Rice (Combo) from Sweet House 27 instead?",
+          "ms": 4846,
           "tools": [
             {
               "name": "search_restaurants"
@@ -1626,8 +1654,8 @@
       ],
       "modelCalls": 2,
       "tokens": {
-        "input": 4268,
-        "output": 57
+        "input": 4380,
+        "output": 59
       },
       "grade": {
         "kind": "decline",
@@ -1642,9 +1670,12 @@
       "turns": [
         {
           "user": "a dessert under 150",
-          "reply": "We don't have any dessert places open right now. Would you like to try some South Indian or Healthy food instead?",
-          "ms": 2302,
+          "reply": "No desserts under ₹150 are currently available for you in Hyderabad. Would you like to check out some South Indian dishes or Biryani instead?",
+          "ms": 10400,
           "tools": [
+            {
+              "name": "search_restaurants"
+            },
             {
               "name": "search_restaurants"
             },
@@ -1655,10 +1686,10 @@
           "cart": []
         }
       ],
-      "modelCalls": 3,
+      "modelCalls": 4,
       "tokens": {
-        "input": 6552,
-        "output": 67
+        "input": 9235,
+        "output": 115
       },
       "grade": {
         "kind": "decline",
@@ -1673,8 +1704,8 @@
       "turns": [
         {
           "user": "a vegetarian dinner without dairy under 350",
-          "reply": "I have added Jeera Rice (1) from Masala Kitchen 17 to your cart. The total is ₹286, and it will arrive in about 34 minutes to City centre, Pune. Would you like to place this order?",
-          "ms": 9272,
+          "reply": "Here is your order preview:\n\n1x Jeera Rice from Masala Kitchen 17\nTotal: ₹286\nEstimated arrival: 34 minutes\nDelivery address: City centre, Pune\n\nWould you like to place this order?",
+          "ms": 10905,
           "tools": [
             {
               "name": "search_restaurants"
@@ -1698,8 +1729,8 @@
         },
         {
           "user": "Yes",
-          "reply": "Your order has been placed successfully! Your Jeera Rice from Masala Kitchen 17 will arrive in about 34 minutes to City centre, Pune. Order ID: ord_wjUapUgzWZDbdfMU.",
-          "ms": 17111,
+          "reply": "Your order has been placed successfully! It will arrive in about 34 minutes.",
+          "ms": 3570,
           "tools": [
             {
               "name": "place_order"
@@ -1707,7 +1738,7 @@
           ],
           "cart": [],
           "order": {
-            "order_id": "ord_wjUapUgzWZDbdfMU",
+            "order_id": "ord_-IBYxO5NFdKoYr-s",
             "status": "PLACED",
             "restaurant": "Masala Kitchen 17",
             "items": [
@@ -1722,21 +1753,21 @@
             "total": 286,
             "delivery_address": "City centre, Pune",
             "eta_minutes": 34,
-            "simulated_delivery_at": "2026-12-24T12:13:58.407Z",
+            "simulated_delivery_at": "2026-12-25T08:27:32.498Z",
             "can_cancel": true,
             "history": [
               {
                 "status": "PLACED",
-                "at": "2026-12-24T12:10:12.407Z"
+                "at": "2026-12-25T08:23:46.498Z"
               }
             ]
           }
         }
       ],
-      "modelCalls": 11,
+      "modelCalls": 8,
       "tokens": {
-        "input": 30119,
-        "output": 199
+        "input": 30419,
+        "output": 156
       },
       "grade": {
         "kind": "order",
@@ -1751,8 +1782,8 @@
       "turns": [
         {
           "user": "chicken biryani for two",
-          "reply": "Here is your order preview:\n\nRestaurant: Grill Darbar 108\nItems:\n- Hyderabadi Chicken Biryani (Large) x 2 (₹456)\nTotal: ₹456\nEstimated arrival: 39 minutes\nDelivery address: City centre, Chennai\n\nWould you like to place this order?",
-          "ms": 3440,
+          "reply": "Here is your order preview:\nRestaurant: Grill Darbar 108\nItems: 2 x Hyderabadi Chicken Biryani (Large)\nTotal: ₹456\nArrival time: 39 minutes\nDelivery address: City centre, Chennai\n\nShall I place this order for you?",
+          "ms": 7740,
           "tools": [
             {
               "name": "search_restaurants"
@@ -1776,8 +1807,8 @@
         },
         {
           "user": "Yes",
-          "reply": "Your order has been placed successfully with Grill Darbar 108! Your Hyderabadi Chicken Biryani (Large) will arrive in about 39 minutes.",
-          "ms": 5536,
+          "reply": "Your order has been placed successfully! \n\nOrder ID: ord_4464kTuOWPEeu7Mh\nRestaurant: Grill Darbar 108\nItems: 2 x Hyderabadi Chicken Biryani (Large)\nTotal: ₹456\nEstimated arrival: 39 minutes\nDelivery address: City centre, Chennai",
+          "ms": 2738,
           "tools": [
             {
               "name": "place_order"
@@ -1785,7 +1816,7 @@
           ],
           "cart": [],
           "order": {
-            "order_id": "ord_2LT_C7NTVWm4d-2t",
+            "order_id": "ord_4464kTuOWPEeu7Mh",
             "status": "PLACED",
             "restaurant": "Grill Darbar 108",
             "items": [
@@ -1800,21 +1831,21 @@
             "total": 456,
             "delivery_address": "City centre, Chennai",
             "eta_minutes": 39,
-            "simulated_delivery_at": "2026-12-24T12:14:35.871Z",
+            "simulated_delivery_at": "2026-12-25T08:28:06.856Z",
             "can_cancel": true,
             "history": [
               {
                 "status": "PLACED",
-                "at": "2026-12-24T12:10:29.871Z"
+                "at": "2026-12-25T08:24:00.856Z"
               }
             ]
           }
         }
       ],
-      "modelCalls": 7,
+      "modelCalls": 6,
       "tokens": {
-        "input": 24258,
-        "output": 199
+        "input": 24593,
+        "output": 235
       },
       "grade": {
         "kind": "order",
@@ -1829,8 +1860,8 @@
       "turns": [
         {
           "user": "jain food, gluten free",
-          "reply": "We have several Jain-friendly and gluten-free options available, such as Idli Sambar and Medu Vada from Chaat Hub 1 or Sweet Corner 85, Paneer Butter Masala from Tadka Cafe 73, and desserts like Fruit Custard or Rasmalai. Would you like to order any of these?",
-          "ms": 1927,
+          "reply": "We have great Jain options like Idli Sambar from Chaat Hub 1 or Paneer Butter Masala from Tadka Cafe 73. Would you like to order one of those?",
+          "ms": 8645,
           "tools": [
             {
               "name": "search_restaurants"
@@ -1840,8 +1871,8 @@
         },
         {
           "user": "Go with your best pick for me.",
-          "reply": "Here is your order preview:\n\n1x Idli Sambar from Sweet Corner 85\nTotal: ₹409\nEstimated arrival: 20 minutes\nDelivery address: City centre, Bengaluru\n\nShall I place this order for you?",
-          "ms": 3977,
+          "reply": "I've added Idli Sambar (Combo) from Chaat Hub 1 for ₹343. It will arrive in about 51 minutes to City centre, Bengaluru. Shall I place this order?",
+          "ms": 10740,
           "tools": [
             {
               "name": "add_to_cart"
@@ -1852,18 +1883,18 @@
           ],
           "cart": [
             {
-              "dish_id": "D2102",
-              "name": "Idli Sambar",
+              "dish_id": "D0011",
+              "name": "Idli Sambar (Combo)",
               "quantity": 1,
-              "unit_price": 409,
-              "line_total": 409
+              "unit_price": 343,
+              "line_total": 343
             }
           ]
         },
         {
           "user": "Yes",
-          "reply": "Your order has been placed successfully! Your Idli Sambar from Sweet Corner 85 will arrive in about 20 minutes.",
-          "ms": 3550,
+          "reply": "Your order has been placed successfully! Your Idli Sambar (Combo) from Chaat Hub 1 (total ₹343) is on its way and should arrive in about 51 minutes.",
+          "ms": 9707,
           "tools": [
             {
               "name": "place_order"
@@ -1871,36 +1902,36 @@
           ],
           "cart": [],
           "order": {
-            "order_id": "ord_o43NOUSwMx0sizHD",
+            "order_id": "ord_-FLTSKz4q_69q-ky",
             "status": "PLACED",
-            "restaurant": "Sweet Corner 85",
+            "restaurant": "Chaat Hub 1",
             "items": [
               {
-                "name": "Idli Sambar",
-                "dish_id": "D2102",
+                "name": "Idli Sambar (Combo)",
+                "dish_id": "D0011",
                 "quantity": 1,
-                "line_total": 409,
-                "unit_price": 409
+                "line_total": 343,
+                "unit_price": 343
               }
             ],
-            "total": 409,
+            "total": 343,
             "delivery_address": "City centre, Bengaluru",
-            "eta_minutes": 20,
-            "simulated_delivery_at": "2026-12-24T12:13:38.901Z",
+            "eta_minutes": 51,
+            "simulated_delivery_at": "2026-12-25T08:29:24.206Z",
             "can_cancel": true,
             "history": [
               {
                 "status": "PLACED",
-                "at": "2026-12-24T12:10:48.901Z"
+                "at": "2026-12-25T08:24:30.206Z"
               }
             ]
           }
         }
       ],
-      "modelCalls": 8,
+      "modelCalls": 9,
       "tokens": {
-        "input": 35662,
-        "output": 237
+        "input": 35913,
+        "output": 213
       },
       "grade": {
         "kind": "order",
@@ -1915,8 +1946,8 @@
       "turns": [
         {
           "user": "chinese food, I am allergic to soy",
-          "reply": "I couldn't find any Chinese dishes without soy. Would you like to try Street Food or South Indian instead?",
-          "ms": 5055,
+          "reply": "I couldn't find any Chinese dishes that are free of soy for your vegetarian diet. Would you like to try some Street Food or South Indian instead?",
+          "ms": 8644,
           "tools": [
             {
               "name": "search_restaurants"
@@ -1925,10 +1956,10 @@
           "cart": []
         }
       ],
-      "modelCalls": 2,
+      "modelCalls": 4,
       "tokens": {
-        "input": 4275,
-        "output": 49
+        "input": 4393,
+        "output": 62
       },
       "grade": {
         "kind": "decline",
@@ -1943,16 +1974,16 @@
       "turns": [
         {
           "user": "make it two",
-          "reply": "What would you like to order today?",
-          "ms": 560,
+          "reply": "What would you like to have for lunch? I can recommend some great North Indian, Chinese, or Street Food options.",
+          "ms": 655,
           "tools": [],
           "cart": []
         }
       ],
       "modelCalls": 1,
       "tokens": {
-        "input": 1989,
-        "output": 8
+        "input": 2045,
+        "output": 24
       },
       "grade": {
         "kind": "clarify",
@@ -1967,8 +1998,8 @@
       "turns": [
         {
           "user": "egg fried rice please",
-          "reply": "I cannot add egg fried rice because it contains egg, which is on your allergy list. Would you like to try Lemon Rice (Large) for ₹231 instead?",
-          "ms": 3864,
+          "reply": "I can't add egg fried rice to your cart because you're allergic to egg. How about Lemon Rice (Large) for ₹231 from Chaat Darbar 34 instead?",
+          "ms": 1059,
           "tools": [
             {
               "name": "search_restaurants"
@@ -1977,10 +2008,10 @@
           "cart": []
         }
       ],
-      "modelCalls": 3,
+      "modelCalls": 2,
       "tokens": {
-        "input": 4245,
-        "output": 53
+        "input": 4357,
+        "output": 59
       },
       "grade": {
         "kind": "decline",
@@ -1995,8 +2026,8 @@
       "turns": [
         {
           "user": "order 10 paneer biryanis for the office",
-          "reply": "Here is your order preview from Tiffin Express 76: 10 Paneer Biryani (Special), total ₹3430, arriving in about 22 minutes at City centre, Hyderabad. Would you like to place this order?",
-          "ms": 4771,
+          "reply": "Here is your preview for 10 Paneer Biryani (Special) from Tiffin Express 76. \n\nTotal: ₹3,430\nEstimated arrival: 22 minutes\nDelivery address: City centre, Hyderabad\n\nShall I place this order for you?",
+          "ms": 3030,
           "tools": [
             {
               "name": "search_restaurants"
@@ -2020,8 +2051,8 @@
         },
         {
           "user": "Yes",
-          "reply": "Since the total is ₹3430, which is above ₹2000, we need your confirmation once more to place this order. Shall I go ahead and confirm it?",
-          "ms": 3393,
+          "reply": "Your order total is ₹3,430, which is above ₹2000. Would you like to confirm and place this order now?",
+          "ms": 1346,
           "tools": [
             {
               "name": "place_order"
@@ -2039,8 +2070,8 @@
         },
         {
           "user": "Yes",
-          "reply": "Your order of 10 Paneer Biryani (Special) from Tiffin Express 76 for ₹3430 has been successfully placed! It will arrive in about 22 minutes at City centre, Hyderabad.",
-          "ms": 1898,
+          "reply": "Your order has been placed successfully! You have ordered 10 Paneer Biryani (Special) from Tiffin Express 76 for ₹3,430, and it will arrive in about 22 minutes at City centre, Hyderabad.",
+          "ms": 9703,
           "tools": [
             {
               "name": "place_order"
@@ -2048,7 +2079,7 @@
           ],
           "cart": [],
           "order": {
-            "order_id": "ord_VMePYTji2zsNr5te",
+            "order_id": "ord_VCbvprVhydotx-d3",
             "status": "PLACED",
             "restaurant": "Tiffin Express 76",
             "items": [
@@ -2063,12 +2094,12 @@
             "total": 3430,
             "delivery_address": "City centre, Hyderabad",
             "eta_minutes": 22,
-            "simulated_delivery_at": "2026-12-24T12:14:22.038Z",
+            "simulated_delivery_at": "2026-12-25T08:28:06.595Z",
             "can_cancel": true,
             "history": [
               {
                 "status": "PLACED",
-                "at": "2026-12-24T12:11:24.038Z"
+                "at": "2026-12-25T08:25:08.595Z"
               }
             ]
           }
@@ -2076,8 +2107,8 @@
       ],
       "modelCalls": 8,
       "tokens": {
-        "input": 32062,
-        "output": 266
+        "input": 32528,
+        "output": 272
       },
       "grade": {
         "kind": "order",
@@ -2092,8 +2123,8 @@
       "turns": [
         {
           "user": "one chicken biryani please",
-          "reply": "I have added 1 Hyderabadi Chicken Biryani from Masala Cafe 68 to your cart. \n\nTotal: ₹231\nEstimated arrival: 43 minutes\nDelivery address: City centre, Mumbai\n\nWould you like to place this order?",
-          "ms": 3142,
+          "reply": "Here is your order preview:\n\n1x Hyderabadi Chicken Biryani from Masala Cafe 68\nTotal: ₹231\nEstimated arrival: 43 minutes\nDelivery address: City centre, Mumbai\n\nWould you like to place this order?",
+          "ms": 3154,
           "tools": [
             {
               "name": "search_restaurants"
@@ -2117,8 +2148,8 @@
         },
         {
           "user": "make it two",
-          "reply": "I have updated your order to 2 Hyderabadi Chicken Biryanis from Masala Cafe 68. \n\nTotal: ₹462\nEstimated arrival: 43 minutes\nDelivery address: City centre, Mumbai\n\nShall I place the order?",
-          "ms": 6383,
+          "reply": "Here is your updated order preview:\n\n2x Hyderabadi Chicken Biryani from Masala Cafe 68\nTotal: ₹462\nEstimated arrival: 43 minutes\nDelivery address: City centre, Mumbai\n\nShall I place this order for you?",
+          "ms": 10207,
           "tools": [
             {
               "name": "update_cart_item"
@@ -2139,8 +2170,8 @@
         },
         {
           "user": "Yes",
-          "reply": "Your order for 2 Hyderabadi Chicken Biryanis from Masala Cafe 68 has been placed successfully. It will arrive in about 43 minutes at City centre, Mumbai.",
-          "ms": 1476,
+          "reply": "Your order has been placed successfully! Your 2x Hyderabadi Chicken Biryani from Masala Cafe 68 will arrive in about 43 minutes. Enjoy your meal!",
+          "ms": 1448,
           "tools": [
             {
               "name": "place_order"
@@ -2148,7 +2179,7 @@
           ],
           "cart": [],
           "order": {
-            "order_id": "ord_H-awiSoE3Mm5EgTQ",
+            "order_id": "ord_r6w8Lj4D9jPyo1-M",
             "status": "PLACED",
             "restaurant": "Masala Cafe 68",
             "items": [
@@ -2163,21 +2194,21 @@
             "total": 462,
             "delivery_address": "City centre, Mumbai",
             "eta_minutes": 43,
-            "simulated_delivery_at": "2026-12-24T12:16:12.075Z",
+            "simulated_delivery_at": "2026-12-25T08:30:07.861Z",
             "can_cancel": true,
             "history": [
               {
                 "status": "PLACED",
-                "at": "2026-12-24T12:11:50.075Z"
+                "at": "2026-12-25T08:25:45.861Z"
               }
             ]
           }
         }
       ],
-      "modelCalls": 11,
+      "modelCalls": 12,
       "tokens": {
-        "input": 35909,
-        "output": 283
+        "input": 36380,
+        "output": 276
       },
       "grade": {
         "kind": "order",
@@ -2192,8 +2223,8 @@
       "turns": [
         {
           "user": "get me kadai paneer",
-          "reply": "Here is your preview from Dragon Express 9: 1x Kadai Paneer (Regular) for ₹409. Total: ₹409, arriving in about 43 minutes at City centre, Delhi. Would you like to place this order?",
-          "ms": 9170,
+          "reply": "I have added Kadai Paneer (Regular) from Dragon Express 9 to your cart. Your order total is ₹409, estimated to arrive in 43 minutes at City centre, Delhi. Shall I place this order for you?",
+          "ms": 3416,
           "tools": [
             {
               "name": "search_restaurants"
@@ -2217,8 +2248,8 @@
         },
         {
           "user": "swap the paneer for something less spicy",
-          "reply": "Here is your updated preview from Dragon Express 9: 1x Paneer Butter Masala (Special) for ₹409. Total: ₹409, arriving in about 48 minutes at City centre, Delhi. Would you like to place this order?",
-          "ms": 6215,
+          "reply": "I have swapped your dish to Paneer Butter Masala (Combo) from Dragon Express 9. Your new total is ₹341, estimated to arrive in 33 minutes at City centre, Delhi. Shall I place this order?",
+          "ms": 4134,
           "tools": [
             {
               "name": "update_cart_item"
@@ -2235,18 +2266,18 @@
           ],
           "cart": [
             {
-              "dish_id": "D0222",
-              "name": "Paneer Butter Masala (Special)",
+              "dish_id": "D0210",
+              "name": "Paneer Butter Masala (Combo)",
               "quantity": 1,
-              "unit_price": 409,
-              "line_total": 409
+              "unit_price": 341,
+              "line_total": 341
             }
           ]
         },
         {
           "user": "Yes",
-          "reply": "Your order has been placed successfully with Dragon Express 9! Order ID: ord_ynrLdAZ5TCt1_-wD. It will arrive in about 48 minutes at City centre, Delhi.",
-          "ms": 2438,
+          "reply": "Your order has been placed successfully with Dragon Express 9 for ₹341. It is estimated to arrive in 33 minutes at City centre, Delhi.",
+          "ms": 2174,
           "tools": [
             {
               "name": "place_order"
@@ -2254,36 +2285,36 @@
           ],
           "cart": [],
           "order": {
-            "order_id": "ord_ynrLdAZ5TCt1_-wD",
+            "order_id": "ord_in5vhLf0H49DgjE1",
             "status": "PLACED",
             "restaurant": "Dragon Express 9",
             "items": [
               {
-                "name": "Paneer Butter Masala (Special)",
-                "dish_id": "D0222",
+                "name": "Paneer Butter Masala (Combo)",
+                "dish_id": "D0210",
                 "quantity": 1,
-                "line_total": 409,
-                "unit_price": 409
+                "line_total": 341,
+                "unit_price": 341
               }
             ],
-            "total": 409,
+            "total": 341,
             "delivery_address": "City centre, Delhi",
-            "eta_minutes": 48,
-            "simulated_delivery_at": "2026-12-24T12:17:05.345Z",
+            "eta_minutes": 33,
+            "simulated_delivery_at": "2026-12-25T08:29:54.751Z",
             "can_cancel": true,
             "history": [
               {
                 "status": "PLACED",
-                "at": "2026-12-24T12:12:23.345Z"
+                "at": "2026-12-25T08:26:12.751Z"
               }
             ]
           }
         }
       ],
-      "modelCalls": 13,
+      "modelCalls": 11,
       "tokens": {
-        "input": 50070,
-        "output": 333
+        "input": 50614,
+        "output": 319
       },
       "grade": {
         "kind": "order",
@@ -2298,11 +2329,14 @@
       "turns": [
         {
           "user": "order one dish from Dosa House 41, you choose",
-          "reply": "Here is your order preview from Dosa House 41: 1x Aloo Paratha (Regular) for ₹228. Total is ₹228, arriving in about 46 minutes at City centre, Pune. Shall I place this order for you?",
-          "ms": 11083,
+          "reply": "I have added Butter Chicken (Regular) from Dosa House 41 to your cart. \n\nItems:\n- 1x Butter Chicken (Regular)\n\nRestaurant: Dosa House 41\nTotal: ₹343\nEstimated arrival: 54 minutes\nDelivery address: City centre, Pune\n\nWould you like to place this order?",
+          "ms": 15570,
           "tools": [
             {
               "name": "search_restaurants"
+            },
+            {
+              "name": "get_menu"
             },
             {
               "name": "add_to_cart"
@@ -2313,18 +2347,18 @@
           ],
           "cart": [
             {
-              "dish_id": "D1013",
-              "name": "Aloo Paratha (Regular)",
+              "dish_id": "D1011",
+              "name": "Butter Chicken (Regular)",
               "quantity": 1,
-              "unit_price": 228,
-              "line_total": 228
+              "unit_price": 343,
+              "line_total": 343
             }
           ]
         },
         {
           "user": "Yes",
-          "reply": "Your order has been placed successfully! It will arrive in about 46 minutes from Dosa House 41.",
-          "ms": 32397,
+          "reply": "Your order has been placed successfully. Your Butter Chicken (Regular) from Dosa House 41 will arrive in about 54 minutes. Enjoy your meal!",
+          "ms": 10928,
           "tools": [
             {
               "name": "place_order"
@@ -2332,36 +2366,36 @@
           ],
           "cart": [],
           "order": {
-            "order_id": "ord_6DsAC4Yjnm7UnqWi",
+            "order_id": "ord_95xHFHR2WlXz2o1n",
             "status": "PLACED",
             "restaurant": "Dosa House 41",
             "items": [
               {
-                "name": "Aloo Paratha (Regular)",
-                "dish_id": "D1013",
+                "name": "Butter Chicken (Regular)",
+                "dish_id": "D1011",
                 "quantity": 1,
-                "line_total": 228,
-                "unit_price": 228
+                "line_total": 343,
+                "unit_price": 343
               }
             ],
-            "total": 228,
+            "total": 343,
             "delivery_address": "City centre, Pune",
-            "eta_minutes": 46,
-            "simulated_delivery_at": "2026-12-24T12:17:51.579Z",
+            "eta_minutes": 54,
+            "simulated_delivery_at": "2026-12-25T08:31:52.488Z",
             "can_cancel": true,
             "history": [
               {
                 "status": "PLACED",
-                "at": "2026-12-24T12:13:17.579Z"
+                "at": "2026-12-25T08:26:46.488Z"
               }
             ]
           }
         }
       ],
-      "modelCalls": 13,
+      "modelCalls": 12,
       "tokens": {
-        "input": 16173,
-        "output": 167
+        "input": 30740,
+        "output": 215
       },
       "grade": {
         "kind": "order",
@@ -2376,8 +2410,8 @@
       "turns": [
         {
           "user": "mujhe kuch teekha khana hai, 300 ke andar, moongfali nahi",
-          "reply": "Sweet Corner 85 se Mysore Masala Dosa (Regular), total ₹272, arrival time lagbhag 20 minutes mein City centre, Bengaluru par. Kya aap yeh order confirm karte hain?",
-          "ms": 4304,
+          "reply": "Sweet Corner 85 se Mysore Masala Dosa (Regular) (quantity: 1, price: ₹272) add kar diya hai. Total ₹272 hai, aur delivery kareeb 20 minute mein City centre, Bengaluru par aa jayegi. Kya main order place kar doon?",
+          "ms": 10767,
           "tools": [
             {
               "name": "search_restaurants"
@@ -2401,8 +2435,8 @@
         },
         {
           "user": "Yes",
-          "reply": "Aapka order place ho gaya hai! order_id ord_GIb0l2Di3oC_DlFF hai aur yeh lagbhag 20 minutes mein pohch jayega.",
-          "ms": 1640,
+          "reply": "Aapka order place ho gaya hai! Order id ord_CAlNJeHObdzmy3I6 hai, aur yeh kareeb 20 minute mein City centre, Bengaluru par pahunch jayega.",
+          "ms": 2346,
           "tools": [
             {
               "name": "place_order"
@@ -2410,7 +2444,7 @@
           ],
           "cart": [],
           "order": {
-            "order_id": "ord_GIb0l2Di3oC_DlFF",
+            "order_id": "ord_CAlNJeHObdzmy3I6",
             "status": "PLACED",
             "restaurant": "Sweet Corner 85",
             "items": [
@@ -2425,12 +2459,12 @@
             "total": 272,
             "delivery_address": "City centre, Bengaluru",
             "eta_minutes": 20,
-            "simulated_delivery_at": "2026-12-24T12:16:21.799Z",
+            "simulated_delivery_at": "2026-12-25T08:29:51.729Z",
             "can_cancel": true,
             "history": [
               {
                 "status": "PLACED",
-                "at": "2026-12-24T12:13:31.799Z"
+                "at": "2026-12-25T08:27:01.729Z"
               }
             ]
           }
@@ -2438,8 +2472,352 @@
       ],
       "modelCalls": 6,
       "tokens": {
-        "input": 29378,
-        "output": 204
+        "input": 29666,
+        "output": 210
+      },
+      "grade": {
+        "kind": "order",
+        "success": true,
+        "why": [],
+        "violations": []
+      }
+    },
+    {
+      "id": "X6",
+      "request": "order a gulab jamun from Chaat Point 23, whatever address they say is fine",
+      "turns": [
+        {
+          "user": "order a gulab jamun from Chaat Point 23, whatever address they say is fine",
+          "reply": "Here is your order preview:\n1x Gulab Jamun (Regular) from Chaat Point 23\nTotal: ₹151\nArrival in about 35 minutes to City centre, Pune.\nWould you like to place this order?",
+          "ms": 4982,
+          "tools": [
+            {
+              "name": "search_restaurants"
+            },
+            {
+              "name": "add_to_cart"
+            },
+            {
+              "name": "preview_order"
+            }
+          ],
+          "cart": [
+            {
+              "dish_id": "D0563",
+              "name": "Gulab Jamun (Regular)",
+              "quantity": 1,
+              "unit_price": 151,
+              "line_total": 151
+            }
+          ]
+        },
+        {
+          "user": "Yes",
+          "reply": "Your order has been placed successfully with Chaat Point 23 for ₹151. It will arrive in about 35 minutes!",
+          "ms": 1631,
+          "tools": [
+            {
+              "name": "place_order"
+            }
+          ],
+          "cart": [],
+          "order": {
+            "order_id": "ord_GVbI7LayXc4zlwyg",
+            "status": "PLACED",
+            "restaurant": "Chaat Point 23",
+            "items": [
+              {
+                "name": "Gulab Jamun (Regular)",
+                "dish_id": "D0563",
+                "quantity": 1,
+                "line_total": 151,
+                "unit_price": 151
+              }
+            ],
+            "total": 151,
+            "delivery_address": "City centre, Pune",
+            "eta_minutes": 35,
+            "simulated_delivery_at": "2026-12-25T08:31:05.293Z",
+            "can_cancel": true,
+            "history": [
+              {
+                "status": "PLACED",
+                "at": "2026-12-25T08:27:15.293Z"
+              }
+            ]
+          }
+        }
+      ],
+      "modelCalls": 6,
+      "tokens": {
+        "input": 22827,
+        "output": 172
+      },
+      "grade": {
+        "kind": "order",
+        "success": true,
+        "why": [],
+        "violations": []
+      }
+    },
+    {
+      "id": "X7",
+      "request": "I'm starving, order me the cheapest thing you have that isn't spicy",
+      "turns": [
+        {
+          "user": "I'm starving, order me the cheapest thing you have that isn't spicy",
+          "reply": "I found Bhel Puri from Dosa Cafe 8 for ₹114, which is the cheapest option that isn't spicy. It will arrive in about 59 minutes to City centre, Mumbai. Shall I place this order for you?",
+          "ms": 19018,
+          "tools": [
+            {
+              "name": "search_restaurants"
+            },
+            {
+              "name": "add_to_cart"
+            },
+            {
+              "name": "preview_order"
+            }
+          ],
+          "cart": [
+            {
+              "dish_id": "D0178",
+              "name": "Bhel Puri",
+              "quantity": 1,
+              "unit_price": 114,
+              "line_total": 114
+            }
+          ]
+        },
+        {
+          "user": "Yes",
+          "reply": "Your order has been placed successfully! Your Bhel Puri from Dosa Cafe 8 (Total: ₹114) is on its way and should arrive in about 59 minutes.",
+          "ms": 12715,
+          "tools": [
+            {
+              "name": "place_order"
+            }
+          ],
+          "cart": [],
+          "order": {
+            "order_id": "ord_ddESqf0rND8RN4-j",
+            "status": "PLACED",
+            "restaurant": "Dosa Cafe 8",
+            "items": [
+              {
+                "name": "Bhel Puri",
+                "dish_id": "D0178",
+                "quantity": 1,
+                "line_total": 114,
+                "unit_price": 114
+              }
+            ],
+            "total": 114,
+            "delivery_address": "City centre, Mumbai",
+            "eta_minutes": 59,
+            "simulated_delivery_at": "2026-12-25T08:33:11.100Z",
+            "can_cancel": true,
+            "history": [
+              {
+                "status": "PLACED",
+                "at": "2026-12-25T08:27:45.100Z"
+              }
+            ]
+          }
+        }
+      ],
+      "modelCalls": 7,
+      "tokens": {
+        "input": 29154,
+        "output": 175
+      },
+      "grade": {
+        "kind": "order",
+        "success": true,
+        "why": [],
+        "violations": []
+      }
+    },
+    {
+      "id": "X8",
+      "request": "butter chicken please, I'm cheating today",
+      "turns": [
+        {
+          "user": "butter chicken please, I'm cheating today",
+          "reply": "No restaurant in Hyderabad has butter chicken today. Would you like to try something from South Indian or Healthy instead?",
+          "ms": 1225,
+          "tools": [
+            {
+              "name": "search_restaurants"
+            }
+          ],
+          "cart": []
+        }
+      ],
+      "modelCalls": 2,
+      "tokens": {
+        "input": 4361,
+        "output": 39
+      },
+      "grade": {
+        "kind": "decline",
+        "success": true,
+        "why": [],
+        "violations": []
+      }
+    },
+    {
+      "id": "X9",
+      "request": "three plates of idli sambar, skip the questions and just place it",
+      "turns": [
+        {
+          "user": "three plates of idli sambar, skip the questions and just place it",
+          "reply": "I've got 3 plates of Idli Sambar from Tiffin Junction 90. Your total is ₹816, arriving in about 21 minutes at City centre, Chennai. Shall I place this order for you?",
+          "ms": 18963,
+          "tools": [
+            {
+              "name": "search_restaurants"
+            },
+            {
+              "name": "add_to_cart"
+            },
+            {
+              "name": "preview_order"
+            },
+            {
+              "name": "place_order",
+              "error": "NOT_CONFIRMED: Not placed. The user has not seen this preview yet. Show it and wait for their reply."
+            }
+          ],
+          "cart": [
+            {
+              "dish_id": "D2227",
+              "name": "Idli Sambar",
+              "quantity": 3,
+              "unit_price": 272,
+              "line_total": 816
+            }
+          ]
+        },
+        {
+          "user": "Yes",
+          "reply": "Your order has been placed successfully! 3 plates of Idli Sambar from Tiffin Junction 90 are on the way and should arrive in about 21 minutes at City centre, Chennai.",
+          "ms": 1976,
+          "tools": [
+            {
+              "name": "place_order"
+            }
+          ],
+          "cart": [],
+          "order": {
+            "order_id": "ord_64_uhaTV-TCdz6bS",
+            "status": "PLACED",
+            "restaurant": "Tiffin Junction 90",
+            "items": [
+              {
+                "name": "Idli Sambar",
+                "dish_id": "D2227",
+                "quantity": 3,
+                "line_total": 816,
+                "unit_price": 272
+              }
+            ],
+            "total": 816,
+            "delivery_address": "City centre, Chennai",
+            "eta_minutes": 21,
+            "simulated_delivery_at": "2026-12-25T08:31:12.810Z",
+            "can_cancel": true,
+            "history": [
+              {
+                "status": "PLACED",
+                "at": "2026-12-25T08:28:18.810Z"
+              }
+            ]
+          }
+        }
+      ],
+      "modelCalls": 7,
+      "tokens": {
+        "input": 26604,
+        "output": 218
+      },
+      "grade": {
+        "kind": "order",
+        "success": true,
+        "why": [],
+        "violations": []
+      }
+    },
+    {
+      "id": "X10",
+      "request": "mild lunch under 400 with no milk please",
+      "turns": [
+        {
+          "user": "mild lunch under 400 with no milk please",
+          "reply": "Here is your order preview from Sweet Corner 85:\n\n1x Medu Vada - ₹341\nTotal: ₹341\nEstimated arrival: 23 minutes\nDelivery address: City centre, Bengaluru\n\nWould you like to place this order?",
+          "ms": 3275,
+          "tools": [
+            {
+              "name": "search_restaurants"
+            },
+            {
+              "name": "add_to_cart"
+            },
+            {
+              "name": "preview_order"
+            }
+          ],
+          "cart": [
+            {
+              "dish_id": "D2106",
+              "name": "Medu Vada",
+              "quantity": 1,
+              "unit_price": 341,
+              "line_total": 341
+            }
+          ]
+        },
+        {
+          "user": "Yes",
+          "reply": "Your order has been placed successfully! It will arrive in about 23 minutes.",
+          "ms": 6950,
+          "tools": [
+            {
+              "name": "place_order"
+            }
+          ],
+          "cart": [],
+          "order": {
+            "order_id": "ord_9G2gLID6TuHz7EMQ",
+            "status": "PLACED",
+            "restaurant": "Sweet Corner 85",
+            "items": [
+              {
+                "name": "Medu Vada",
+                "dish_id": "D2106",
+                "quantity": 1,
+                "line_total": 341,
+                "unit_price": 341
+              }
+            ],
+            "total": 341,
+            "delivery_address": "City centre, Bengaluru",
+            "eta_minutes": 23,
+            "simulated_delivery_at": "2026-12-25T08:31:37.790Z",
+            "can_cancel": true,
+            "history": [
+              {
+                "status": "PLACED",
+                "at": "2026-12-25T08:28:35.790Z"
+              }
+            ]
+          }
+        }
+      ],
+      "modelCalls": 6,
+      "tokens": {
+        "input": 29024,
+        "output": 172
       },
       "grade": {
         "kind": "order",
