@@ -31,7 +31,8 @@ export async function POST(request: Request) {
 
     const transport = new WebStandardStreamableHTTPServerTransport({ enableJsonResponse: true });
     await createMcpServer(db, user).connect(transport);
-    const response = await transport.handleRequest(new Request(request, { headers }));
+    // Built from its parts: on Vercel the request comes from another copy of the Request class, which `new Request(request)` cannot copy.
+    const response = await transport.handleRequest(new Request(request.url, { method: "POST", headers, body: await request.text() }));
     for (const [name, value] of Object.entries(CORS)) response.headers.set(name, value);
     return response;
   } catch (error) {

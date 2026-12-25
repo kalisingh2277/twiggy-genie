@@ -11,6 +11,10 @@ vi.mock("@/db/client", () => ({ getDb: async () => db }));
 const { POST, GET } = await import("@/app/mcp/route");
 beforeAll(async () => { db = await openTestDb(); });
 
+/** On Vercel, routes get a Request from another copy of the class, which `new Request(request)` cannot copy. */
+const foreign = (r: Request) =>
+  ({ url: r.url, method: r.method, headers: r.headers, text: () => r.text(), [Symbol.toStringTag]: "Request" }) as unknown as Request;
+
 /** The official SDK client, speaking real HTTP messages to our route. */
 async function connect(profile: Record<string, unknown> = {}, bearer?: string) {
   const token = bearer ?? (await createEvalUser(db, evalProfileInput.parse({ city: "Bengaluru", ...profile }))).token;
@@ -19,7 +23,7 @@ async function connect(profile: Record<string, unknown> = {}, bearer?: string) {
     requestInit: { headers: { Authorization: `Bearer ${token}` } },
     fetch: async (url, init) => {
       const request = new Request(url, init);
-      return request.method === "GET" ? GET() : POST(request);
+      return request.method === "GET" ? GET() : POST(foreign(request));
     },
   }));
   await client.listTools(); // makes the client check every result against its output schema
