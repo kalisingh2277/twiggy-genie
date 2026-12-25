@@ -2,6 +2,9 @@
 
 Order food in plain words, from Twiggy's own chat or any AI assistant that speaks MCP. The safety rules (allergens, diet, confirmation, spending) are enforced in code, so no prompt or menu text can switch them off.
 
+**Live site:** https://twiggy-genie-eight-lime.vercel.app  
+**MCP server:** `https://twiggy-genie-eight-lime.vercel.app/mcp`
+
 ## What it does
 
 - Understands requests such as "something spicy under ₹300 in 30 minutes, no peanuts", in English, Hinglish or Hindi.
@@ -29,7 +32,7 @@ To use a real Postgres, set `DATABASE_URL` in `.env` and run `npm run db:setup`.
 ## Get a test token
 
 ```bash
-curl -X POST http://localhost:3000/api/eval/token \
+curl -X POST https://twiggy-genie-eight-lime.vercel.app/api/eval/token \
   -H "Content-Type: application/json" \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 # {"token":"twg_...","expires_at":"..."}
@@ -39,12 +42,12 @@ Each call makes a new user with that profile. Send the token as `Authorization: 
 
 ## Connect an MCP client
 
-The server is at `/mcp`: Streamable HTTP, stateless, with a bearer token per user. Replace the address and token below.
+The server is at `/mcp`: Streamable HTTP, stateless, with a bearer token per user. Replace the token below. For a local server, use `http://localhost:3000/mcp`.
 
 **Cursor** (`.cursor/mcp.json`) and other clients that support headers:
 
 ```json
-{ "mcpServers": { "twiggy": { "url": "http://localhost:3000/mcp", "headers": { "Authorization": "Bearer twg_..." } } } }
+{ "mcpServers": { "twiggy": { "url": "https://twiggy-genie-eight-lime.vercel.app/mcp", "headers": { "Authorization": "Bearer twg_..." } } } }
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`), through the `mcp-remote` bridge:
@@ -52,7 +55,7 @@ The server is at `/mcp`: Streamable HTTP, stateless, with a bearer token per use
 ```json
 { "mcpServers": { "twiggy": {
   "command": "npx",
-  "args": ["-y", "mcp-remote", "http://localhost:3000/mcp", "--header", "Authorization:${AUTH}"],
+  "args": ["-y", "mcp-remote", "https://twiggy-genie-eight-lime.vercel.app/mcp", "--header", "Authorization:${AUTH}"],
   "env": { "AUTH": "Bearer twg_..." }
 } } }
 ```
@@ -60,7 +63,7 @@ The server is at `/mcp`: Streamable HTTP, stateless, with a bearer token per use
 **MCP Inspector:**
 
 ```bash
-npx @modelcontextprotocol/inspector --cli http://localhost:3000/mcp --transport http \
+npx @modelcontextprotocol/inspector --cli https://twiggy-genie-eight-lime.vercel.app/mcp --transport http \
   --method tools/list --header "Authorization: Bearer twg_..."
 ```
 
